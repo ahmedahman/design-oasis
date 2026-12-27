@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
-import { ImageReveal, Reveal } from "@/components/motion";
+import { ImageReveal, ParallaxCover, Reveal, Unfold } from "@/components/motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FloorPlanExplorer } from "@/features/projects/components/floor-plan-explorer";
@@ -53,15 +53,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           the photograph is the first thing on the page. Title left, facts right:
           a static image has no reason to keep its right side clear, and this
           surfaces the numbers well before the table further down. */}
-      <section className="relative flex h-[72svh] min-h-[30rem] items-end overflow-hidden">
-        <Image
-          src={project.cover.src}
-          alt={project.cover.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+      <section
+        className="relative flex h-[72svh] min-h-[30rem] items-end overflow-hidden"
+        data-header-theme="dark"
+      >
+        <ParallaxCover>
+          <Image
+            src={project.cover.src}
+            alt={project.cover.alt}
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover"
+          />
+        </ParallaxCover>
         <div className="bg-cover-scrim absolute inset-0" aria-hidden />
         <Container className="relative grid gap-8 pb-14 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -171,7 +176,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               Explore the layout.
             </h2>
           </Reveal>
-          <FloorPlanExplorer plan={project.floorPlan} />
+          {/* The plan starts lying flat, as it would on the table, and lifts
+              to face the reader as it reaches the middle of the screen. */}
+          <Unfold>
+            <FloorPlanExplorer plan={project.floorPlan} />
+          </Unfold>
         </Section>
       )}
 

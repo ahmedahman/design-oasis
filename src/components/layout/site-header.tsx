@@ -12,21 +12,43 @@ import { ROUTES } from "@/lib/constants/routes";
 import { cn } from "@/lib/utils/cn";
 
 /**
- * Transparent over the hero, solid once the page scrolls under it. `overDark`
- * is set by pages whose first section is a dark band.
+ * Transparent with light type while a dark stage sits behind it, solid once
+ * the page scrolls under it onto a light ground.
+ *
+ * "Dark stage" is any element marked `data-header-theme="dark"` — the home
+ * hero, a project cover. The hero is several screens tall, so "has the page
+ * scrolled" is not the question; "what is behind the header right now" is.
+ * Until that has been measured on the client, `hasDarkHero` supplies the
+ * server's best guess from the route, so the first paint is already right.
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const overDark = hasDarkHero(pathname);
   const [scrolled, setScrolled] = useState(false);
+  const [darkBehind, setDarkBehind] = useState<boolean | null>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      // The header's midline, tested against every dark stage on the page.
+      const line = 40;
+      const stages = document.querySelectorAll<HTMLElement>('[data-header-theme="dark"]');
+      setDarkBehind(
+        Array.from(stages).some((el) => {
+          const rect = el.getBoundingClientRect();
+          return rect.top <= line && rect.bottom > line;
+        }),
+      );
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   // Close the mobile menu on navigation. Adjusting state during render is the
   // recommended pattern here — an effect would cause a cascading render.
@@ -36,13 +58,15 @@ export function SiteHeader() {
     setOpen(false);
   }
 
-  const light = overDark && !scrolled;
+  const light = darkBehind ?? (overDark && !scrolled);
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-        scrolled ? "bg-canvas/90 border-border border-b backdrop-blur-md" : "bg-transparent",
+        scrolled && !light
+          ? "bg-canvas/90 border-border border-b backdrop-blur-md"
+          : "bg-transparent",
       )}
       data-cursor-theme={light ? "dark" : undefined}
     >

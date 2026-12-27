@@ -1,16 +1,19 @@
 import Link from "next/link";
 
 import { Section } from "@/components/layout/section";
-import { Reveal, RevealItem } from "@/components/motion";
+import { Parallax, Reveal, RevealItem } from "@/components/motion";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { StatBand } from "@/components/shared/stat-band";
 import { Button } from "@/components/ui/button";
 import { HeroSection } from "@/features/hero/hero-section";
+import { MaterialBoard } from "@/features/materials/components/material-board";
 import { ProjectCard } from "@/features/projects/components/project-card";
 import { SERVICES } from "@/lib/config/services";
+import { DEPTH } from "@/lib/config/motion";
 import { SITE } from "@/lib/config/site";
 import { getFeaturedProjects } from "@/lib/data/projects";
 import { ROUTES } from "@/lib/constants/routes";
+import { cn } from "@/lib/utils/cn";
 
 export default async function HomePage() {
   const featured = await getFeaturedProjects(3);
@@ -47,9 +50,30 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-16 grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+            {/* The middle column travels faster than its neighbours, so the
+                row reads as prints pinned at different depths. Flat below lg,
+                where there is no middle column. */}
             {featured.map((project, i) => (
-              <ProjectCard key={project.id} project={project} priority={i === 0} />
+              <Parallax
+                key={project.id}
+                depth={i % 3 === 1 ? DEPTH.near : DEPTH.far / 2}
+                className={cn(i % 3 === 1 && "lg:mt-24", "max-lg:transform-none!")}
+              >
+                <ProjectCard project={project} priority={i === 0} />
+              </Parallax>
             ))}
+          </div>
+        </Section>
+
+        <Section id="materials" tone="muted">
+          <SectionHeading
+            layout="split"
+            eyebrow="The sample board"
+            title="Six finishes, chosen before the first wall."
+            lede="Every room in the model above is built from this board. On our projects the palette is set at concept stage and costed alongside the structure, so the finishes are part of the feasibility rather than a late saving."
+          />
+          <div className="mt-16 md:mt-20">
+            <MaterialBoard />
           </div>
         </Section>
 

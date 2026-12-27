@@ -72,6 +72,36 @@
   --spacing-header-offset: 9rem;
 }
 
+/* Materials — the finishes palette. One set of values serves two surfaces: the
+   hero's WebGL model reads them at runtime (getComputedStyle), and the sample
+   board on the home page paints its swatches from them. Change a finish here
+   and the building and the board change together.
+
+   `static` because the model reads these from JavaScript: Tailwind only emits
+   a theme variable a class uses, and nothing here is guaranteed a class. */
+@theme static {
+  --color-material-card: #f3efe7; /* model card / white render */
+  --color-material-plaster: #e9e2d6; /* lime-washed plaster */
+  --color-material-travertine: #d8ccb8;
+  --color-material-travertine-vein: #c2b29a;
+  --color-material-oak: #b48a5e;
+  --color-material-oak-grain: #94704a;
+  --color-material-walnut: #5e4330;
+  --color-material-linen: #ddd3c3;
+  --color-material-linen-weave: #cdc1ae;
+  --color-material-brass: #b99561;
+  --color-material-brass-light: #e4cf9f;
+  --color-material-bronze: #3a3430; /* window frames */
+  --color-material-glass: #a9b9cf;
+  --color-material-water: #1f3050;
+  --color-material-foliage: #a7c47a; /* model foam, tinted toward the logo lime */
+  --color-material-lamp: #ffd7a1; /* warm 2700K */
+
+  /* The sun study's two ends — low warm light at either end of the day. */
+  --color-sun-noon: #fff6ea;
+  --color-sun-low: #ffb879;
+}
+
 /* Semantic aliases, so components name intent rather than a shade. Changing
    what "dark" means is then one line here, not a find-and-replace. */
 @theme inline {
@@ -130,6 +160,11 @@
       clip-path: none !important;
     }
 
+    /* Scroll-linked depth holds flat: parallax, unfolding drawings, captions. */
+    [data-parallax] {
+      transform: none !important;
+    }
+
     /* The route curtain has nothing to say without its wipe. */
     [data-curtain] {
       display: none !important;
@@ -158,8 +193,8 @@
    band at the very top for the header nav, a broad one at the bottom for the
    headline and the drag cue, and near-nothing through the middle so the scene
    stays visible — a scene you can see is one worth grabbing.
-   The values are set for a WHITE image, not the dark placeholder panorama: the
-   placeholder would pass almost any scrim, and a real interior will not. */
+   The values are set for a WHITE image, not the dark studio of the hero model: the
+   dark scene passes almost any scrim; a sunlit photograph will not. */
 @utility bg-hero-scrim {
   background-image:
     linear-gradient(
@@ -207,4 +242,95 @@
    reference — it stops the canvas edges reading as a pasted rectangle. */
 @utility shadow-scene-vignette {
   box-shadow: inset 0 0 200px 60px rgb(11 12 46 / 0.55);
+}
+
+/* ---------------------------------------------------------------------------
+   Material swatches — the sample board on the home page.
+
+   Painted in CSS from the material tokens, so a swatch and the hero model are
+   always the same finish. Each is a base colour with the structure of the
+   material drawn over it: veining, grain, weave, a brushed sheen. Pair with
+   `material-grain` for the fine surface noise every real sample has.
+--------------------------------------------------------------------------- */
+@utility material-travertine {
+  background-color: var(--color-material-travertine);
+  /* Stretched turbulence reads as the banding of travertine: long, broken
+     striations, lighter beds between them. Neutral layers over the token. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.06' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.15 0 0 0 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.002 0.03' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.0 0 0 0 -0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E");
+  background-size: cover;
+}
+
+@utility material-oak {
+  background-color: var(--color-material-oak);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.09 0.0035' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.2 0 0 0 -0.52'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),
+    linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-material-card) 16%, transparent) 45%,
+      transparent
+    );
+  background-size: cover;
+}
+
+@utility material-walnut {
+  background-color: var(--color-material-walnut);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.07 0.004' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.3 0 0 0 -0.52'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E");
+  background-size: cover;
+}
+
+@utility material-plaster {
+  background-color: var(--color-material-plaster);
+  /* Cloudy, the way trowelled lime dries unevenly. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.4 0 0 0 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E");
+  background-size: cover;
+}
+
+@utility material-linen {
+  background-color: var(--color-material-linen);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-material-linen-weave) 80%, transparent) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-material-linen-weave) 65%, transparent) 0 1px,
+      transparent 1px 4px
+    );
+}
+
+@utility material-brass {
+  background-color: var(--color-material-brass);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-material-brass-light) 18%, transparent) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(
+      125deg,
+      var(--color-material-brass) 10%,
+      var(--color-material-brass-light) 42%,
+      var(--color-material-brass) 58%,
+      color-mix(in srgb, var(--color-material-brass) 80%, var(--color-navy-950)) 100%
+    );
+}
+
+/* Fine surface noise, multiplied over a swatch. An SVG turbulence tile, so it
+   costs one small data URI and no image request. */
+@utility material-grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 }

@@ -22,16 +22,16 @@ Copy `.env.example` to `.env.local`. Everything runs without any of it set.
 
 ## Routes
 
-| Route              | What it is                                                  |
-| ------------------ | ----------------------------------------------------------- |
-| `/`                | Draggable WebGL hero, positioning, featured work, JV teaser |
-| `/projects`        | Slider ↔ grid ↔ list morph, filterable by sector            |
-| `/projects/[slug]` | Gallery, facts, drag-to-explore floor plan, next project    |
-| `/services`        | Design & Build · Development · Architecture                 |
-| `/partner`         | The landowner track: JV structure, returns, land submission |
-| `/studio`          | Vision, mission, values, team, corporate detail             |
-| `/contact`         | Enquiry form and contact points                             |
-| `/api/enquiries`   | Both forms POST here                                        |
+| Route              | What it is                                                             |
+| ------------------ | ---------------------------------------------------------------------- |
+| `/`                | Scroll-driven study-model hero, featured work, sample board, JV teaser |
+| `/projects`        | Slider ↔ grid ↔ list morph, filterable by sector                       |
+| `/projects/[slug]` | Gallery, facts, drag-to-explore floor plan, next project               |
+| `/services`        | Design & Build · Development · Architecture                            |
+| `/partner`         | The landowner track: JV structure, returns, land submission            |
+| `/studio`          | Vision, mission, values, team, corporate detail                        |
+| `/contact`         | Enquiry form and contact points                                        |
+| `/api/enquiries`   | Both forms POST here                                                   |
 
 ## How it is built
 
@@ -51,6 +51,6 @@ The short version:
 
 ## Content
 
-Push 1 runs on fixtures — there is no CMS. Project content is real, taken from the
-company profile; photography, the hero panorama and the floor plans are placeholders.
+Push 1 runs on fixtures — there is no CMS. Project content and renders are real, taken
+from the company profile; the hero study model and the floor plans are placeholders.
 `DESIGN.md` §7 lists every one and where it lives.

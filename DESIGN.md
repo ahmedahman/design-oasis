@@ -60,12 +60,41 @@ stagger     .06 between siblings
 Four patterns carry the site:
 
 1. **Image reveal** (`ImageReveal`) — a clip-path wipe from the bottom while the image
-   scales 1.08 → 1, so the photograph settles rather than fades.
+   scales 1.08 → 1, so the photograph settles rather than fades. While it crosses the
+   viewport the photograph then drifts inside its frame (`depth`, default
+   `DEPTH.image`), so every picture on the site sits some way behind its frame.
 2. **Line-masked text** (`RevealText`) — headlines split by line, each rising out of an
    overflow mask on a stagger.
-3. **Pinned ground** — the hero is `fixed` inside an `h-svh` section clipped by
-   `[clip-path:inset(0)]`, so content scrolls up over a stationary image.
+3. **Pinned ground** — the hero's stage is `fixed` inside a tall section clipped by
+   `[clip-path:inset(0)]`, so the scroll drives it and the page below rises over it.
 4. **Lenis smooth scroll** under everything.
+
+### Depth
+
+The site should feel like objects, not a screen. Depth is the second motion language,
+and its values live in `DEPTH` in `lib/config/motion.ts` — distances, tilt angle,
+perspective. One WebGL scene (the hero); everything else is CSS 3D and scroll-linked
+transforms, which cost nothing on the GPU.
+
+| Primitive       | What it is                                                     | Used on                     |
+| --------------- | -------------------------------------------------------------- | --------------------------- |
+| `Parallax`      | Moves at a different rate from the page; `depth` + is nearer   | Featured work, sample board |
+| `ParallaxCover` | A full-bleed photo that sinks slower than its frame on exit    | Project cover               |
+| `Unfold`        | Starts lying flat like a drawing on a table, rises to face you | Floor plans                 |
+| `Tilt`          | Leans toward the mouse like a mounted print; mouse only        | Project cards, swatches     |
+| `TiltLayer`     | Sits behind its `Tilt` frame, shifting against the lean        | The photo inside a card     |
+| `TiltGlare`     | A sheen that follows the pointer across a `Tilt`               | Cards, swatches             |
+| `ScrollWindow`  | Shows its child while a scroll progress sits in a window       | Hero captions               |
+
+Every scroll-linked element carries `data-parallax`, and the reduced-motion block in
+`globals.css` pins them all flat. `Tilt` simply ignores the pointer under reduced
+motion. Parallax is switched off below `lg` (`max-lg:transform-none!`) wherever it
+only makes sense against a multi-column composition.
+
+`ScrollWindow` builds its keyframes across the full 0…1 range on purpose: Motion can
+hand a scroll-linked opacity to the browser's animation engine, and there a keyframe
+list that stops short of either end is filled back toward the resting value — a
+caption that has faded out drifts back in.
 
 Reduced motion is handled in CSS, not by branching components on it. The server
 cannot know the preference, so a component that renders different markup for it
@@ -142,28 +171,57 @@ One listener at the root resolves the hovered element with `closest()`.
 
 ## 7. The hero
 
-`features/hero/` is the only place `three` may be imported, and the scene always loads
-through `next/dynamic` with `ssr: false` behind a poster. It refuses to load at all on
-no-WebGL, `saveData`, or under 4 GiB device memory — the poster simply stays.
+**A model on a table.** A study villa, built in three.js from boxes at true size, stands
+on a navy plinth with a lime pinstripe in a dark studio. The card it stands on is its
+own site plan — grid axes, a dimension string, north point and scale bar are drawn on
+it. Scrolling through the 320svh section:
 
-Swap `public/hero/panorama.png` for a real 2:1 equirectangular interior and delete
-`scripts/generate-hero-placeholder.mjs`.
+| Progress    | Beat          | Scene                                                             |
+| ----------- | ------------- | ----------------------------------------------------------------- |
+| 0.00 – 0.30 | The site      | Three-quarter view, morning sun, the model whole                  |
+| 0.30 – 0.62 | The structure | Storeys lift apart into an exploded view; the camera rises        |
+| 0.66 – 1.00 | The interior  | Storeys close, the roof lifts away, dusk falls, the lamps come on |
 
-**Scrims are set for a white image, not the placeholder.** `bg-hero-scrim` is shaped
-around where the copy is — a tight band at the top for the header nav, a broad one at
-the bottom for the headline and drag cue, near-nothing through the middle so the
-scene shows. `bg-cover-scrim` is a separate, bottom-weighted utility for the project
-cover, which carries copy along its whole bottom edge. They are kept apart on purpose:
-a left-lit hero and a bottom-lit cover want opposite things.
+Throughout, the sun runs a real dawn-to-dusk study (the title block's clock is live),
+the pointer leans the camera a few degrees, and dragging turns the turntable with
+inertia; it drifts home a few seconds after release.
 
-When you change either, test against a **bright** image. The placeholder panorama is
-uniformly dark and will pass almost any scrim; a real sunlit interior will not.
+- `scenes/maquette/timeline.ts` — the whole choreography as pure functions of scroll
+  progress: camera shots, explode, roof-off, dusk, sun. `BEATS` is shared with the DOM
+  captions so copy and camera cannot drift.
+- `scenes/maquette/maquette.tsx` — the `Director`, the one component that owns time.
+- `scenes/maquette/building.tsx`, `furniture.tsx`, `site.tsx` — the model, in metres.
+- `scenes/maquette/palette.ts` — reads `--color-material-*` and brand tokens at runtime.
+  The model carries no hex of its own; the materials board on the home page paints
+  from the same tokens.
+
+**Quality.** High tier adds N8AO ambient occlusion (what makes a white model read as
+physical) and bloom thresholded so only lamp shades glow. Coarse pointers start on
+low; `PerformanceMonitor` drops anyone to low and never climbs back. The loop stops
+when the hero is off screen. Under reduced motion the camera holds its opening shot.
+
+**Posters.** `public/hero/poster-wide.jpg` and `poster-tall.jpg` are renders of the
+live scene's opening shot at the same lens shift, so the crossfade to WebGL is
+invisible. Re-render them whenever the model or opening shot changes — load the page,
+hide everything but the canvas, capture at 2400×1350 and 1080×1920.
+
+The scene loads through `next/dynamic` with `ssr: false` behind the poster, and refuses
+to load at all on no-WebGL, `saveData`, or under 4 GiB device memory — the poster stays
+and the captions still change with scroll.
+
+**The header** reads what is behind it: any element marked `data-header-theme="dark"`
+(the hero, a project cover) keeps it transparent with light type, however far the page
+has scrolled.
+
+**Scrims are set for a bright image.** `bg-hero-scrim` is shaped around where the copy
+is. `bg-cover-scrim` is a separate, bottom-weighted utility for the project cover. They
+are kept apart on purpose: a left-lit hero and a bottom-lit cover want opposite things.
 
 ## 8. Placeholders to replace
 
-| What                   | Where                                         |
-| ---------------------- | --------------------------------------------- |
-| Logo lockup            | `components/shared/brand-logo.tsx` (drawn)    |
-| Hero panorama + poster | `public/hero/` + its generator script         |
-| Floor plans            | `public/plans/` + its generator script        |
-| Project photography    | `lib/fixtures/projects.fixture.ts` (Unsplash) |
+| What                | Where                                                                                        |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| Logo lockup         | `components/shared/brand-logo.tsx` (drawn)                                                   |
+| Hero model          | A study, not a Design Oasis project — swap for a real scheme when one is cleared to show     |
+| Floor plans         | `public/plans/` + its generator script                                                       |
+| Project photography | Renders from the company profile, ~1000px wide; `public/projects/`, swap for full-size files |

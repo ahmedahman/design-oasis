@@ -40,3 +40,26 @@ export const SPRING = {
 
 /** How far into the viewport an element travels before it reveals. */
 export const VIEWPORT = { once: true, amount: 0.25 } as const;
+
+/**
+ * Depth — how far things sit from the page plane. Distances in px, angles in
+ * degrees. Small on purpose: depth should be felt before it is noticed.
+ */
+export const DEPTH = {
+  /** Parallax travel either side of rest, for an element meant to sit nearer. */
+  near: 48,
+  /** For an element meant to sit behind the page. */
+  far: -36,
+  /** Fraction of an image's height it drifts inside its frame. */
+  image: 0.1,
+  /** Maximum lean of a <Tilt>, degrees. */
+  tilt: 5,
+  /** How far a <TiltLayer> sits behind its frame, px. */
+  layer: 10,
+  /** Starting angle of an <Unfold>, degrees back from upright. */
+  unfold: 42,
+  /** CSS perspective for every 3D transform on the site, px. */
+  perspective: 1400,
+  /** How far a scroll-story caption travels in and out, px. */
+  rise: 32,
+} as const;
