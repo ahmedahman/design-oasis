@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { HeroSection } from "@/features/hero/hero-section";
 import { MaterialBoard } from "@/features/materials/components/material-board";
 import { ProjectCard } from "@/features/projects/components/project-card";
+import { TeamGrid } from "@/features/studio/components/team-grid";
 import { SERVICES } from "@/lib/config/services";
 import { DEPTH } from "@/lib/config/motion";
 import { SITE } from "@/lib/config/site";
@@ -104,6 +105,25 @@ export default async function HomePage() {
               </RevealItem>
             ))}
           </Reveal>
+        </Section>
+
+        <Section id="people" tone="surface">
+          <div className="flex flex-wrap items-end justify-between gap-8">
+            <SectionHeading
+              layout="stacked"
+              eyebrow="The studio"
+              title="The people who draw it."
+              lede="An architectural engineer leading a small team of architects and engineers, based in Maitama."
+            />
+            <Reveal delay={0.1}>
+              <Button asChild variant="outline">
+                <Link href={ROUTES.studio}>Meet the studio</Link>
+              </Button>
+            </Reveal>
+          </div>
+          <div className="mt-16">
+            <TeamGrid bios={false} />
+          </div>
         </Section>
 
         <Section id="landowners" tone="dark" rules>
