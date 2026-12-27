@@ -1,15 +1,14 @@
 import type { Project } from "@/types/project";
 
 /**
- * Project content seeded from the Design Oasis company profile. The words and
- * facts are real; the photography is placeholder and swaps out here without
- * touching a component.
+ * Project content seeded from the Design Oasis company profile: the words, the
+ * facts and the renders all come from it. The renders sit in `public/projects/`
+ * and swap out here without touching a component.
  *
  * Nothing outside `lib/data/` may import this file.
  */
 
-const unsplash = (id: string, w = 1600) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const render = (name: string) => `/projects/${name}.jpg`;
 
 export const PROJECTS_FIXTURE: Project[] = [
   {
@@ -36,22 +35,13 @@ export const PROJECTS_FIXTURE: Project[] = [
       { label: "Structure", value: "BOT + JV" },
     ],
     cover: {
-      src: unsplash("1587174486073-ae5e5cff23aa"),
-      alt: "Aerial view of a golf course flanked by water and low resort buildings",
+      src: render("kano-golf-resort"),
+      alt: "Aerial render of the resort: twin hotel towers around a lake, the clubhouse ring and fairways beyond",
     },
     gallery: [
       {
-        src: unsplash("1587174486073-ae5e5cff23aa"),
-        alt: "Golf course fairway curving between planted mounds",
-      },
-      {
-        src: unsplash("1566073771259-6a8506099945"),
-        alt: "Resort hotel frontage at dusk",
-        orientation: "portrait",
-      },
-      {
-        src: unsplash("1540541338287-41700207dee6"),
-        alt: "Pool terrace looking out across the course",
+        src: render("kano-golf-resort"),
+        alt: "Masterplan render of the hotel, clubhouse and golf course from above",
       },
     ],
     floorPlan: {
@@ -119,22 +109,18 @@ export const PROJECTS_FIXTURE: Project[] = [
       { label: "Status", value: "Under construction" },
     ],
     cover: {
-      src: unsplash("1486406146926-c627a92ad1ab"),
-      alt: "Glass and concrete mixed-use tower seen from street level",
+      src: render("central-area-tower"),
+      alt: "Render of the glazed frontage with a fountain plaza and shopfronts at street level",
     },
     gallery: [
       {
-        src: unsplash("1486406146926-c627a92ad1ab"),
-        alt: "Tower facade against an open sky",
+        src: render("central-area-tower"),
+        alt: "Street-level render of the retail frontage and arrival plaza",
+      },
+      {
+        src: render("central-area-tower-site"),
+        alt: "The concrete frame under construction, balconies in place and an excavator on site",
         orientation: "portrait",
-      },
-      {
-        src: unsplash("1497366754035-f200968a6e72"),
-        alt: "Serviced apartment interior with floor-to-ceiling glazing",
-      },
-      {
-        src: unsplash("1441986300917-64674bd600d8"),
-        alt: "Double-height retail frontage at ground level",
       },
     ],
   },
@@ -160,22 +146,17 @@ export const PROJECTS_FIXTURE: Project[] = [
       { label: "Completed", value: "2024" },
     ],
     cover: {
-      src: unsplash("1613490493576-7fde63acd811"),
-      alt: "Contemporary detached villa with a landscaped approach",
+      src: render("katampe-villas"),
+      alt: "Aerial render of detached villas set in trees around a lake with a fountain",
     },
     gallery: [
       {
-        src: unsplash("1613490493576-7fde63acd811"),
-        alt: "Villa exterior at golden hour",
+        src: render("katampe-villas"),
+        alt: "The estate from above, with villas on their own landscaped plots",
       },
       {
-        src: unsplash("1600585154340-be6161a56a0c"),
-        alt: "Open-plan living space with full-height glazing",
-      },
-      {
-        src: unsplash("1600566753190-17f0baa2a6c3"),
-        alt: "Principal bedroom looking onto a private terrace",
-        orientation: "portrait",
+        src: render("katampe-villas-living"),
+        alt: "Living room in white and grey with full-height glazing and sheer curtains",
       },
     ],
     floorPlan: {
@@ -239,18 +220,13 @@ export const PROJECTS_FIXTURE: Project[] = [
       { label: "Location", value: "Maitama" },
     ],
     cover: {
-      src: unsplash("1564501049412-61c2a3083791"),
-      alt: "Boutique hotel lobby with warm timber and stone finishes",
+      src: render("maitama-boutique-hotels"),
+      alt: "Hotel lobby render with a tiered glass chandelier, low lounge seating and full-height glazing",
     },
     gallery: [
       {
-        src: unsplash("1564501049412-61c2a3083791"),
-        alt: "Hotel lobby seating area",
-      },
-      {
-        src: unsplash("1590490360182-c33d57733427"),
-        alt: "Guest room with a city outlook",
-        orientation: "portrait",
+        src: render("maitama-boutique-hotels"),
+        alt: "Lobby lounge under a coffered ceiling",
       },
     ],
   },
@@ -274,18 +250,17 @@ export const PROJECTS_FIXTURE: Project[] = [
       { label: "Completed", value: "2023" },
     ],
     cover: {
-      src: unsplash("1518780664697-55e3ad937233"),
-      alt: "Row of modern terraced houses with tall windows",
+      src: render("gwarinpa-terraces"),
+      alt: "Render of the white terrace frontage with tall windows and black iron balconies",
     },
     gallery: [
       {
-        src: unsplash("1518780664697-55e3ad937233"),
-        alt: "Terrace frontage from the street",
+        src: render("gwarinpa-terraces"),
+        alt: "The five houses along the street, with parking on a paved forecourt",
       },
       {
-        src: unsplash("1600607687939-ce8a6c25118c"),
-        alt: "Interior stair hall with natural light from above",
-        orientation: "portrait",
+        src: render("gwarinpa-terraces-entrance"),
+        alt: "One house front, its door and balconies centred on the elevation",
       },
     ],
   },
@@ -311,17 +286,13 @@ export const PROJECTS_FIXTURE: Project[] = [
       { label: "Standards", value: "International + regulatory" },
     ],
     cover: {
-      src: unsplash("1474487548417-781cb71495f3"),
-      alt: "Wide rail station concourse under a long-span roof",
+      src: render("rail-terminals"),
+      alt: "Aerial render of a terminal with a sweeping white roof over the platforms, in the city",
     },
     gallery: [
       {
-        src: unsplash("1474487548417-781cb71495f3"),
-        alt: "Station concourse with daylight through the roof structure",
-      },
-      {
-        src: unsplash("1544620347-c4fd4a3d5957"),
-        alt: "Platform canopy structure",
+        src: render("rail-terminals"),
+        alt: "Terminal roof and forecourt from above",
       },
     ],
   },
