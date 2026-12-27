@@ -3,9 +3,13 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/page-header";
 import { Section } from "@/components/layout/section";
 import { Reveal, RevealItem } from "@/components/motion";
+import { Plate } from "@/components/shared/plate";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { EnquiryForm } from "@/features/enquiries/components/enquiry-form";
-import { ADVANTAGES, JV_CONTRIBUTIONS, RETURN_OPTIONS } from "@/lib/config/partner";
+import { JvDiagram } from "@/features/partner/components/jv-diagram";
+import { ADVANTAGES, RETURN_OPTIONS } from "@/lib/config/partner";
+import { ROUTES } from "@/lib/constants/routes";
+import { getProjectBySlug } from "@/lib/data/projects";
 
 export const metadata: Metadata = {
   title: "Partner with us",
@@ -13,13 +17,33 @@ export const metadata: Metadata = {
     "Landowner-friendly joint venture and Build–Operate–Transfer structures. Contribute land as equity and take completed units, profit share, fixed returns or long-term income.",
 };
 
-export default function PartnerPage() {
+/** The scheme that shows the model best: land in as equity, operated under BOT. */
+const EXAMPLE = "kano-golf-resort";
+
+export default async function PartnerPage() {
+  const example = await getProjectBySlug(EXAMPLE);
+
   return (
     <>
       <PageHeader
         eyebrow="For landowners"
         title="Your land is the equity. We bring everything else."
         lede="Selling land realises its value once. Developing it realises value every year it stands. A joint venture lets you keep the upside without carrying the execution."
+        media={
+          example && (
+            <Plate
+              src={example.cover.src}
+              alt={example.cover.alt}
+              number="Fig. 01"
+              title={`${example.title}: land in as equity, run under BOT`}
+              meta={example.facts.find((fact) => fact.label === "Site area")?.value}
+              href={ROUTES.project(example.slug)}
+              aspect="aspect-[4/3] md:aspect-[21/9]"
+              sizes="100vw"
+              preload
+            />
+          )
+        }
       />
 
       <Section id="structure" tone="surface">
@@ -29,20 +53,9 @@ export default function PartnerPage() {
           title="How a joint venture works."
           lede="Two contributions, one project company, and terms agreed before anything is drawn. The land stays yours on paper until the structure you signed says otherwise."
         />
-        <Reveal className="mt-14 grid gap-10 md:grid-cols-2 md:gap-16">
-          {JV_CONTRIBUTIONS.map((side) => (
-            <div key={side.party} className="border-lime border-t pt-6">
-              <h3 className="font-display text-2xl tracking-tight">{side.party}</h3>
-              <ul className="mt-6 flex flex-col gap-3">
-                {side.items.map((item) => (
-                  <li key={item} className="text-muted border-border border-b pb-3">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </Reveal>
+        <div className="mt-16 md:mt-20">
+          <JvDiagram returnsHref="#returns" />
+        </div>
       </Section>
 
       <Section id="returns" rules>

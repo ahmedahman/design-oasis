@@ -70,6 +70,10 @@
   --spacing-header: 5rem;
   /* Header height plus breathing room, for the first section on inner pages. */
   --spacing-header-offset: 9rem;
+  /* The floating image a <HoverPreview> list carries beside the pointer. */
+  --spacing-preview: 22rem;
+  /* One frame in a <DriftRow> strip. */
+  --spacing-strip: 26rem;
 }
 
 /* Materials — the finishes palette. One set of values serves two surfaces: the

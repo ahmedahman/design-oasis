@@ -17,6 +17,13 @@ export const JV_CONTRIBUTIONS = [
   },
 ] as const;
 
+/** Where the two contributions meet, at the centre of the JV diagram. */
+export const JV_PROJECT = {
+  title: "The project company",
+  detail:
+    "One vehicle holding the land and the development, with terms agreed before anything is drawn.",
+} as const;
+
 export const RETURN_OPTIONS = [
   {
     title: "Completed units",

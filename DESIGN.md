@@ -85,6 +85,20 @@ transforms, which cost nothing on the GPU.
 | `TiltLayer`     | Sits behind its `Tilt` frame, shifting against the lean        | The photo inside a card     |
 | `TiltGlare`     | A sheen that follows the pointer across a `Tilt`               | Cards, swatches             |
 | `ScrollWindow`  | Shows its child while a scroll progress sits in a window       | Hero captions               |
+| `DrawRule`      | A hairline that draws itself in from one end, like a pen line  | JV diagram, title block     |
+| `DriftRow`      | A strip wider than the page that slides sideways with scroll   | Studio work strip           |
+| `HoverPreview`  | Carries a row's picture beside the pointer; mouse only         | Services sectors list       |
+
+Inner pages each get one object of their own rather than more text: services pictures
+each line of work with the project that shows it best (`project` in
+`lib/config/services.ts`); partner draws the joint venture (`features/partner`); studio
+pins the work up in a `DriftRow` and puts faces to the team; contact sets the studio's
+particulars as a drawing title block. Every editorial picture goes through `Plate`
+(`components/shared/plate.tsx`), so captions read the same everywhere: figure number,
+title, particulars.
+
+`DriftRow` only drifts from `lg` up. On a phone it is a swipeable, snapping strip, since
+six frames tied to a short page would race past.
 
 Every scroll-linked element carries `data-parallax`, and the reduced-motion block in
 `globals.css` pins them all flat. `Tilt` simply ignores the pointer under reduced
@@ -225,3 +239,4 @@ are kept apart on purpose: a left-lit hero and a bottom-lit cover want opposite 
 | Hero model          | A study, not a Design Oasis project — swap for a real scheme when one is cleared to show     |
 | Floor plans         | `public/plans/` + its generator script                                                       |
 | Project photography | Renders from the company profile, ~1000px wide; `public/projects/`, swap for full-size files |
+| Team portraits      | Cropped from the company profile; `public/team/`, swap for one matched set of headshots      |

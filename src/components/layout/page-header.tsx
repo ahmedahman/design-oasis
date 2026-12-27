@@ -13,6 +13,7 @@ export function PageHeader({
   title,
   lede,
   aside,
+  media,
   children,
   rules = true,
   layout = "split",
@@ -21,6 +22,8 @@ export function PageHeader({
   title: React.ReactNode;
   lede?: string;
   aside?: React.ReactNode;
+  /** A picture under the heading, usually a `Plate`. Gives a text page its object. */
+  media?: React.ReactNode;
   children?: React.ReactNode;
   rules?: boolean;
   layout?: "split" | "wide";
@@ -35,6 +38,7 @@ export function PageHeader({
         lede={lede}
         aside={aside}
       />
+      {media && <div className="mt-14 md:mt-20">{media}</div>}
       {children}
     </Section>
   );

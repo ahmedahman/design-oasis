@@ -10,3 +10,6 @@ export { ScrollWindow } from "./scroll-window";
 export { SmoothScroll } from "./smooth-scroll";
 export { Tilt, TiltGlare, TiltLayer } from "./tilt";
 export { useReducedMotion } from "./use-reduced-motion";
+export { DrawRule } from "./draw";
+export { DriftRow } from "./drift-row";
+export { HoverPreview, HoverPreviewItem } from "./hover-preview";

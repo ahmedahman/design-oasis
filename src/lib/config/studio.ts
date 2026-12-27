@@ -21,16 +21,18 @@ export const MISSION = [
 export const VISION =
   "To be a leading real estate development partner in Africa, known for creating iconic, profitable and sustainable developments through design-led thinking and intelligent partnerships.";
 
+/** Photographs are the portraits from the company profile, cropped to 4:5. */
 export const TEAM = [
   {
     name: "Asmau Sani Shaaban",
+    photo: "/team/asmau-sani-shaaban.jpg",
     role: "Architectural Engineer & Chief Executive",
     bio: "A graduate of the University of Sharjah, UAE. Asmau leads Design Oasis, and has served as Executive Director of Desadel Nigeria Limited and as a technical partner with Hawksworth.",
     lead: true,
   },
-  { name: "Folawale Oladipo", role: "Architect" },
-  { name: "Nada Salmanpur", role: "Architect" },
-  { name: "Success Festus", role: "Engineer" },
+  { name: "Folawale Oladipo", role: "Architect", photo: "/team/folawale-oladipo.jpg" },
+  { name: "Nada Salmanpur", role: "Architect", photo: "/team/nada-salmanpur.jpg" },
+  { name: "Success Festus", role: "Engineer", photo: "/team/success-festus.jpg" },
 ] as const;
 
 export const CORPORATE = [

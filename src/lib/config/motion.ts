@@ -18,6 +18,8 @@ export const DURATION = {
   standard: 0.42,
   reveal: 0.8,
   page: 0.6,
+  /** A rule drawing itself across a diagram. Slow enough to be followed. */
+  draw: 1.1,
 } as const;
 
 /** Between siblings in a staggered group. */
@@ -30,6 +32,7 @@ export const TRANSITION = {
   reveal: { duration: DURATION.reveal, ease: EASE_OUT },
   page: { duration: DURATION.page, ease: EASE_MORPH },
   morph: { duration: DURATION.standard, ease: EASE_MORPH },
+  draw: { duration: DURATION.draw, ease: EASE_MORPH },
 } as const;
 
 /** For the cursor and anything else that should feel weighted rather than timed. */
@@ -62,4 +65,6 @@ export const DEPTH = {
   perspective: 1400,
   /** How far a scroll-story caption travels in and out, px. */
   rise: 32,
+  /** Largest lean of a <HoverPreview> card as the pointer sweeps, degrees. */
+  sway: 6,
 } as const;

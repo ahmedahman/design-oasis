@@ -37,6 +37,8 @@ export const SITE = {
     country: "Nigeria",
   },
   addressLine: "6D Osara Lane, Maitama, Abuja, FCT",
+  /** A maps search for the address, so it opens in whatever maps app the visitor uses. */
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("6D Osara Lane, Maitama, Abuja, Nigeria")}`,
   founded: "2019",
   social: {
     instagram: "https://instagram.com/designoasislimited",
