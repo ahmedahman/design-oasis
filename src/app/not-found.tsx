@@ -8,13 +8,11 @@ export default function NotFound() {
   return (
     <main className="bg-canvas flex min-h-svh items-center">
       <Container>
-        <p className="text-lime-text text-[10px] tracking-[0.2em] uppercase">404</p>
-        <h1 className="font-display mt-5 max-w-2xl text-5xl leading-[1.05] tracking-tight text-balance md:text-7xl">
-          That page is not here.
+        <h1 className="font-display max-w-2xl text-5xl leading-[1.05] tracking-tight text-balance md:text-7xl">
+          Page not found
         </h1>
         <p className="text-muted mt-6 max-w-md">
-          It may have moved, or the link may be wrong. The projects are a good place to pick back
-          up.
+          The page may have moved, or the link may be wrong.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
           <Button asChild>

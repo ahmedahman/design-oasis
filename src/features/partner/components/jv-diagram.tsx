@@ -27,7 +27,7 @@ export function JvDiagram({ returnsHref }: { returnsHref: string }) {
           <div className="hidden flex-1 lg:block" />
           <Reveal delay={0.3} className="bg-dark text-light relative w-full p-8 md:p-10">
             <span aria-hidden className="border-lime absolute inset-2 border" />
-            <p className="text-lime relative text-[10px] tracking-[0.2em] uppercase">The JV</p>
+            <p className="text-lime text-label tracking-label relative uppercase">The JV</p>
             <h3 className="font-display relative mt-4 text-2xl leading-tight tracking-tight md:text-3xl">
               {JV_PROJECT.title}
             </h3>
@@ -49,9 +49,9 @@ export function JvDiagram({ returnsHref }: { returnsHref: string }) {
       <Reveal delay={0.9} className="max-lg:mt-12">
         <a
           href={returnsHref}
-          className="border-border hover:border-lime hover:text-lime-text flex items-baseline gap-3 border px-5 py-3 text-[10px] tracking-[0.2em] uppercase transition-colors"
+          className="border-border hover:border-lime hover:text-lime-text text-label tracking-label flex items-baseline gap-3 border px-5 py-3 uppercase transition-colors"
         >
-          Your return: four ways to take it
+          How you get paid
           <span aria-hidden>↓</span>
         </a>
       </Reveal>

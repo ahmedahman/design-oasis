@@ -41,13 +41,13 @@ export function BrandLogo({
       /* Only name the link explicitly when there is no visible wordmark to do
          it. An aria-label over visible text makes the accessible name disagree
          with what a speech-control user actually reads. */
-      aria-label={showWordmark ? undefined : `${SITE.name} — home`}
+      aria-label={showWordmark ? undefined : `${SITE.name} home page`}
     >
       <BrandMark />
       {showWordmark && (
         <span className="leading-none">
-          <span className="block text-sm font-bold tracking-[0.14em] uppercase">Design</span>{" "}
-          <span className="text-lime block text-sm tracking-[0.14em] uppercase">Oasis</span>
+          <span className="tracking-label block text-sm font-bold uppercase">Design</span>{" "}
+          <span className="text-lime tracking-label block text-sm uppercase">Oasis</span>
         </span>
       )}
     </Link>

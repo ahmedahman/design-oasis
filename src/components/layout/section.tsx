@@ -21,7 +21,10 @@ export function Section({
   children,
   ...props
 }: React.ComponentProps<"section"> & {
-  tone?: "canvas" | "surface" | "muted" | "dark";
+  /** Two paper grounds alternate down a page; `dark` is kept for the rare band
+     that needs the ink ground. Pure white is never a section ground: next to
+     bone it reads cold. */
+  tone?: "canvas" | "muted" | "dark";
   /** Draw the vertical hairlines behind the content. */
   rules?: boolean;
   /** Skip the container — for full-bleed media. */
@@ -31,7 +34,6 @@ export function Section({
 }) {
   const toneClass = {
     canvas: "bg-canvas",
-    surface: "bg-surface",
     muted: "bg-surface-muted",
     dark: "bg-dark text-light",
   }[tone];
@@ -39,7 +41,7 @@ export function Section({
   return (
     <section
       className={cn("relative py-20 md:py-32", toneClass, className)}
-      data-cursor-theme={tone === "dark" ? "dark" : undefined}
+      data-header-theme={tone === "dark" ? "dark" : undefined}
       {...props}
     >
       {rules && <ColumnRules />}

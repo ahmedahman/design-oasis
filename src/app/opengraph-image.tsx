@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 import { SITE } from "@/lib/config/site";
 
-export const alt = `${SITE.name} — ${SITE.tagline}`;
+export const alt = `${SITE.name}: ${SITE.summary}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,7 +24,7 @@ export default function OpenGraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#0B0C2E",
+        background: "#0C1524",
         padding: 72,
         fontFamily: "Helvetica, Arial, sans-serif",
       }}

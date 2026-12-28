@@ -65,6 +65,4 @@ export const DEPTH = {
   perspective: 1400,
   /** How far a scroll-story caption travels in and out, px. */
   rise: 32,
-  /** Largest lean of a <HoverPreview> card as the pointer sweeps, degrees. */
-  sway: 6,
 } as const;

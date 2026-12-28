@@ -21,28 +21,27 @@ export const JV_CONTRIBUTIONS = [
 export const JV_PROJECT = {
   title: "The project company",
   detail:
-    "One vehicle holding the land and the development, with terms agreed before anything is drawn.",
+    "A company set up for this one project. It holds the land and the building, under terms both sides sign first.",
 } as const;
 
 export const RETURN_OPTIONS = [
   {
     title: "Completed units",
     detail:
-      "An allocation of finished residential or commercial units, sized against the land's contribution to project value.",
+      "Finished homes or commercial units in the building, in proportion to what your land is worth to the project.",
   },
   {
     title: "Profit share",
-    detail: "An agreed share of net development profit, paid as the scheme sells or lets down.",
+    detail: "An agreed share of the profit, paid as units are sold or let.",
   },
   {
     title: "Fixed cash or hybrid",
-    detail:
-      "A fixed return, or a smaller fixed sum alongside a reduced profit share, where certainty matters more than upside.",
+    detail: "A fixed cash sum, or a smaller fixed sum plus a share of the profit.",
   },
   {
     title: "Long-term income",
     detail:
-      "Under a Build–Operate–Transfer term, a share of operating income for the concession, with the asset returning to you at the end of it.",
+      "Under a Build–Operate–Transfer deal, a share of the income while the building is operated, with the building handed to you at the end of the term.",
   },
 ] as const;
 

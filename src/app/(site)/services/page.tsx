@@ -4,8 +4,8 @@ import Link from "next/link";
 
 import { PageHeader } from "@/components/layout/page-header";
 import { Section } from "@/components/layout/section";
-import { HoverPreview, HoverPreviewItem, Parallax, Reveal, RevealItem } from "@/components/motion";
-import { NumberedIndex } from "@/components/shared/numbered-index";
+import { Parallax } from "@/components/motion";
+import { JumpList } from "@/components/shared/jump-list";
 import { Plate } from "@/components/shared/plate";
 import { Button } from "@/components/ui/button";
 import { DEVELOPMENT_MODELS } from "@/lib/config/models";
@@ -19,43 +19,29 @@ import { cn } from "@/lib/utils/cn";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Design & Build, real estate development through joint ventures, and architectural design and master planning — the three ways Design Oasis is engaged.",
+    "Real estate development, design and build, and architecture and master planning from Design Oasis in Abuja.",
 };
 
 export default async function ServicesPage() {
   const projects = await getProjects();
   const bySlug = new Map(projects.map((project) => [project.slug, project]));
 
-  // Each sector is pictured by the first project filed under it. A sector with
-  // no project yet is listed in words only.
+  // Each sector is pictured by the first project filed under it, as a small
+  // print at the end of its row: always on view, so nothing has to be hovered
+  // to be seen and nothing floats over the words. A sector with no project yet
+  // is listed in words only.
   const sectorProjects = SECTORS.map((sector) => ({
     ...sector,
     projects: projects.filter((project) => project.sector === sector.slug),
   }));
-  const previews = Object.fromEntries(
-    sectorProjects
-      .filter((sector) => sector.projects.length)
-      .map((sector) => [
-        sector.slug,
-        <Image
-          key={sector.slug}
-          src={sector.projects[0].cover.src}
-          alt=""
-          fill
-          sizes="22rem"
-          className="object-cover"
-        />,
-      ]),
-  );
 
   return (
     <>
       <PageHeader
-        eyebrow="What we do"
-        title="Three ways in."
-        lede="Most firms sell one of these. Design Oasis runs all three, which is why the drawing and the deal can be decided together."
+        title="Services"
+        lede="We work as a developer, as a design-and-build contractor, and as architects. A single project often uses two of these."
         aside={
-          <NumberedIndex
+          <JumpList
             entries={SERVICES.map((service) => ({
               href: `#${service.id}`,
               label: service.title,
@@ -71,34 +57,30 @@ export default async function ServicesPage() {
         const imageFirst = i % 2 === 1;
 
         return (
-          <Section key={service.id} id={service.id} tone={i % 2 === 0 ? "surface" : "canvas"}>
+          <Section key={service.id} id={service.id} tone={i % 2 === 0 ? "muted" : "canvas"}>
             <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-x-10">
-              <Reveal
-                stagger
+              <div
                 className={cn(
                   "lg:col-span-5",
                   imageFirst ? "lg:col-start-8 lg:row-start-1" : "lg:col-start-1",
                 )}
               >
-                <RevealItem>
-                  <p className="text-muted-light text-[10px] tracking-[0.2em] uppercase">
-                    {String(i + 1).padStart(2, "0")} — {service.subtitle}
-                  </p>
-                  <h2 className="font-display mt-5 text-4xl leading-[1.08] tracking-tight text-balance md:text-5xl">
+                <div>
+                  <h2 className="font-display text-4xl leading-[1.08] tracking-tight text-balance md:text-5xl">
                     {service.title}
                   </h2>
                   <p className="font-display mt-8 text-2xl leading-[1.25] tracking-tight text-balance">
                     {service.summary}
                   </p>
-                </RevealItem>
+                </div>
                 <ul className="mt-9">
                   {service.points.map((point) => (
-                    <RevealItem key={point} as="li" className="border-border border-t py-4">
+                    <li key={point} className="border-border border-t py-4">
                       <span className="text-muted">{point}</span>
-                    </RevealItem>
+                    </li>
                   ))}
                 </ul>
-              </Reveal>
+              </div>
 
               {project && (
                 <Parallax
@@ -112,7 +94,6 @@ export default async function ServicesPage() {
                   <Plate
                     src={project.cover.src}
                     alt={project.cover.alt}
-                    number={`Fig. ${String(i + 1).padStart(2, "0")}`}
                     title={project.title}
                     meta={project.models
                       .map((model) => DEVELOPMENT_MODELS[model].label)
@@ -127,63 +108,64 @@ export default async function ServicesPage() {
         );
       })}
 
-      <Section tone="dark" rules>
+      <Section rules>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
           <div>
-            <p className="text-lime text-[10px] tracking-[0.2em] uppercase">Sectors</p>
-            <h2 className="font-display mt-5 text-4xl leading-[1.08] tracking-tight text-balance md:text-5xl">
-              Where the work sits.
+            <h2 className="font-display text-4xl leading-[1.08] tracking-tight text-balance md:text-5xl">
+              Sectors
             </h2>
-            <p className="text-light/60 mt-6 max-w-sm">
-              Six sectors from the company profile. Each one opens the projects filed under it.
-            </p>
-            <Button asChild variant="onDark" className="mt-9">
-              <Link href={ROUTES.projects}>See the projects</Link>
+            <p className="text-muted mt-6 max-w-sm">Open a sector to see the projects in it.</p>
+            <Button asChild variant="outline" className="mt-9">
+              <Link href={ROUTES.projects}>All projects</Link>
             </Button>
           </div>
 
-          <HoverPreview previews={previews}>
-            <Reveal stagger>
-              <ul>
-                {sectorProjects.map((sector, i) => {
-                  const count = sector.projects.length;
-                  const row = (
-                    <>
-                      <span className="text-light/40 text-[10px] tracking-[0.16em] tabular-nums">
-                        {String(i + 1).padStart(2, "0")}
+          <div>
+            <ul>
+              {sectorProjects.map((sector) => {
+                const count = sector.projects.length;
+                const row = (
+                  <>
+                    <span className="flex-1">
+                      <span className="font-display group-hover:text-lime-text block text-2xl tracking-tight transition-colors md:text-3xl">
+                        {sector.label}
                       </span>
-                      <span className="flex-1">
-                        <span className="font-display group-hover:text-lime block text-2xl tracking-tight transition-colors md:text-3xl">
-                          {sector.label}
-                        </span>
-                        <span className="text-light/60 mt-1 block text-sm">{sector.blurb}</span>
-                      </span>
-                      <span className="text-light/50 shrink-0 text-[10px] tracking-[0.16em] uppercase">
-                        {count ? `${count} ${count === 1 ? "project" : "projects"}` : "—"}
-                      </span>
-                    </>
-                  );
+                      <span className="text-muted mt-1 block text-sm">{sector.blurb}</span>
+                    </span>
+                    <span className="text-muted text-label tracking-label shrink-0 uppercase max-sm:hidden">
+                      {count ? `${count} ${count === 1 ? "project" : "projects"}` : "None yet"}
+                    </span>
+                    <span className="bg-surface-muted relative aspect-[4/3] w-20 shrink-0 self-center overflow-hidden md:w-28">
+                      {count > 0 && (
+                        <Image
+                          src={sector.projects[0].cover.src}
+                          alt=""
+                          fill
+                          sizes="7rem"
+                          className="object-cover transition-[scale] duration-500 group-hover:scale-105"
+                        />
+                      )}
+                    </span>
+                  </>
+                );
 
-                  return (
-                    <RevealItem key={sector.slug} as="li" className="border-light/15 border-t">
-                      <HoverPreviewItem id={sector.slug}>
-                        {count ? (
-                          <Link
-                            href={ROUTES.projectsInSector(sector.slug)}
-                            className="group flex items-baseline gap-6 py-6"
-                          >
-                            {row}
-                          </Link>
-                        ) : (
-                          <div className="flex items-baseline gap-6 py-6">{row}</div>
-                        )}
-                      </HoverPreviewItem>
-                    </RevealItem>
-                  );
-                })}
-              </ul>
-            </Reveal>
-          </HoverPreview>
+                return (
+                  <li key={sector.slug} className="border-border border-t">
+                    {count ? (
+                      <Link
+                        href={ROUTES.projectsInSector(sector.slug)}
+                        className="group flex items-baseline gap-6 py-6"
+                      >
+                        {row}
+                      </Link>
+                    ) : (
+                      <div className="flex items-baseline gap-6 py-6">{row}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </Section>
     </>

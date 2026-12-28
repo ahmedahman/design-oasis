@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { Magnetic } from "@/components/motion";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { Button } from "@/components/ui/button";
 import { hasDarkHero, MAIN_NAV } from "@/lib/config/navigation";
+import { SITE } from "@/lib/config/site";
 import { ROUTES } from "@/lib/constants/routes";
 import { cn } from "@/lib/utils/cn";
 
@@ -58,22 +58,22 @@ export function SiteHeader() {
     setOpen(false);
   }
 
-  const light = darkBehind ?? (overDark && !scrolled);
+  // With the menu open the header sits on the menu's paper ground.
+  const light = !open && (darkBehind ?? (overDark && !scrolled));
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-        scrolled && !light
-          ? "bg-canvas/90 border-border border-b backdrop-blur-md"
-          : "bg-transparent",
+        open
+          ? "bg-canvas"
+          : scrolled && !light
+            ? "bg-canvas border-border border-b"
+            : "bg-transparent",
       )}
-      data-cursor-theme={light ? "dark" : undefined}
     >
       <div className="px-gutter h-header mx-auto flex w-full max-w-[1600px] items-center justify-between gap-6">
-        <Magnetic strength={0.2}>
-          <BrandLogo className={cn(light ? "text-white" : "text-foreground")} />
-        </Magnetic>
+        <BrandLogo className={cn(light ? "text-white" : "text-foreground")} />
 
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
           {MAIN_NAV.map((item) => {
@@ -86,7 +86,7 @@ export function SiteHeader() {
                 className={cn(
                   /* py-3 is what carries the link past the 24px minimum touch
                      target; the type itself is only 12px tall. */
-                  "relative py-3 text-xs tracking-[0.12em] uppercase transition-colors",
+                  "tracking-label relative py-3 text-xs uppercase transition-colors",
                   light ? "text-white/80 hover:text-white" : "text-muted hover:text-foreground",
                   active && (light ? "text-white" : "text-foreground"),
                 )}
@@ -107,7 +107,7 @@ export function SiteHeader() {
             variant={light ? "onDarkOutline" : "outline"}
             className="max-sm:hidden"
           >
-            <Link href={ROUTES.contact}>Start a conversation</Link>
+            <Link href={ROUTES.contact}>Contact us</Link>
           </Button>
 
           <button
@@ -116,7 +116,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             className={cn(
-              "text-xs tracking-[0.12em] uppercase md:hidden",
+              "tracking-label text-xs uppercase md:hidden",
               light ? "text-white" : "text-foreground",
             )}
           >
@@ -125,21 +125,44 @@ export function SiteHeader() {
         </div>
       </div>
 
+      {/* The phone menu takes the whole screen below the bar: the pages, then
+          the ways to reach the studio, so nobody has to find the contact page
+          to make a call. */}
       <nav
         id="mobile-nav"
         aria-label="Main"
         hidden={!open}
-        className="bg-canvas border-border px-gutter border-t py-6 md:hidden"
+        data-lenis-prevent
+        className="bg-canvas border-border px-gutter top-header fixed inset-x-0 bottom-0 flex-col overflow-y-auto border-t pt-8 pb-10 md:hidden [&:not([hidden])]:flex"
       >
-        <ul className="flex flex-col gap-5">
-          {[...MAIN_NAV, { label: "Contact", href: ROUTES.contact }].map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className="font-display text-2xl tracking-tight">
+        <ul className="flex flex-col">
+          {MAIN_NAV.map((item) => (
+            <li key={item.href} className="border-border border-b">
+              <Link
+                href={item.href}
+                aria-current={pathname.startsWith(item.href) ? "page" : undefined}
+                className="font-display aria-[current=page]:text-lime-text block py-4 text-4xl tracking-tight"
+              >
                 {item.label}
               </Link>
             </li>
           ))}
         </ul>
+
+        <div className="mt-auto flex flex-col gap-6 pt-12">
+          <Button asChild size="lg">
+            <Link href={ROUTES.contact}>Contact us</Link>
+          </Button>
+          <div className="text-muted flex flex-col gap-2 text-sm">
+            <a href={`tel:+${SITE.phoneE164}`} className="text-foreground">
+              {SITE.phoneDisplay}
+            </a>
+            <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noreferrer">
+              Message on WhatsApp
+            </a>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </div>
+        </div>
       </nav>
     </header>
   );

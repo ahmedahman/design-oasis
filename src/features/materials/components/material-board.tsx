@@ -1,4 +1,4 @@
-import { Parallax, Reveal, Tilt, TiltGlare } from "@/components/motion";
+import { Parallax, Tilt, TiltGlare } from "@/components/motion";
 import { DEPTH } from "@/lib/config/motion";
 import { MATERIALS } from "@/lib/config/materials";
 import { cn } from "@/lib/utils/cn";
@@ -45,7 +45,7 @@ export function MaterialBoard() {
             depth={place.depth}
             className={cn(place.grid, "max-lg:transform-none!")}
           >
-            <Reveal delay={(i % 3) * 0.06}>
+            <div>
               <Tilt>
                 <div
                   role="img"
@@ -59,19 +59,16 @@ export function MaterialBoard() {
                 />
                 <TiltGlare className={corners} />
               </Tilt>
-              <div className="mt-5 flex gap-4">
-                <span className="text-lime-text pt-0.5 text-[10px] tracking-[0.2em] tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+              <div className="mt-5">
                 <div>
                   <p className="font-display text-xl tracking-tight">{material.name}</p>
                   <p className="text-muted mt-1 text-sm">{material.finish}</p>
-                  <p className="text-muted-light mt-2 text-[10px] tracking-[0.14em] uppercase">
+                  <p className="text-muted text-label tracking-label mt-2 uppercase">
                     {material.use}
                   </p>
                 </div>
               </div>
-            </Reveal>
+            </div>
           </Parallax>
         );
       })}

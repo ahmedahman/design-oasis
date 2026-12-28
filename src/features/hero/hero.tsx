@@ -31,7 +31,6 @@ const HeroScene = dynamic(() => import("./hero-scene").then((m) => m.HeroScene),
 export type HeroBeat = {
   /** "01", "02"… — the sheet number, drawn beside the rail. */
   index: string;
-  label: string;
   /** Rendered in the display face. The first beat's is the page h1. */
   lines: readonly string[];
   body?: string;
@@ -39,7 +38,6 @@ export type HeroBeat = {
 
 type HeroProps = {
   beats: readonly [HeroBeat, HeroBeat, HeroBeat];
-  eyebrow: string;
   /** Rendered as the first beat's heading, so the h1 is in the server HTML. */
   heading: React.ReactNode;
   /** Where "skip" goes: the first section after the hero. */
@@ -64,7 +62,7 @@ type HeroProps = {
  * and the live scene fades in over it once it has drawn. If WebGL is refused
  * the poster simply stays; the captions still change with scroll.
  */
-export function Hero({ beats, eyebrow, heading, skipTo, poster }: HeroProps) {
+export function Hero({ beats, heading, skipTo, poster }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const support = useWebGLSupport();
   const reduced = useReducedMotion();
@@ -155,7 +153,6 @@ export function Hero({ beats, eyebrow, heading, skipTo, poster }: HeroProps) {
     <section
       ref={sectionRef}
       className="bg-dark text-light relative h-[320svh] [clip-path:inset(0)]"
-      data-cursor-theme="dark"
       data-header-theme="dark"
     >
       {/* The stage. Fixed, clipped to the section by its clip-path. */}
@@ -168,7 +165,6 @@ export function Hero({ beats, eyebrow, heading, skipTo, poster }: HeroProps) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        {...(interactive ? { "data-cursor-drag": true, "data-cursor-label": "Drag to turn" } : {})}
       >
         <picture>
           <source media="(min-aspect-ratio: 23/20)" srcSet={wide.srcSet} />
@@ -206,10 +202,6 @@ export function Hero({ beats, eyebrow, heading, skipTo, poster }: HeroProps) {
         <Container className="relative grid h-full items-end pb-16 md:pb-20">
           <div className="grid [grid-template-areas:'stack'] *:self-end *:[grid-area:stack]">
             <ScrollWindow progress={scrollYProgress} from={BEATS[0].from} to={BEATS[0].to}>
-              <p className="mb-7 flex items-center gap-4 text-[10px] tracking-[0.2em] uppercase">
-                <span aria-hidden className="bg-lime h-px w-10 shrink-0" />
-                {eyebrow}
-              </p>
               {heading}
             </ScrollWindow>
 
@@ -221,11 +213,6 @@ export function Hero({ beats, eyebrow, heading, skipTo, poster }: HeroProps) {
                 to={BEATS[i + 1].to}
                 className="max-w-3xl"
               >
-                <p className="mb-7 flex items-center gap-4 text-[10px] tracking-[0.2em] uppercase">
-                  <span aria-hidden className="bg-lime h-px w-10 shrink-0" />
-                  <span className="text-lime tabular-nums">{beat.index}</span>
-                  {beat.label}
-                </p>
                 <p className="font-display text-[clamp(2.25rem,5.6vw,5.25rem)] leading-[0.98] tracking-tight">
                   {beat.lines.map((line) => (
                     <span key={line} className="block">
@@ -249,7 +236,7 @@ export function Hero({ beats, eyebrow, heading, skipTo, poster }: HeroProps) {
           <AnimatePresence>
             {interactive && !hasTurned && (
               <motion.p
-                className="text-light/85 flex items-center gap-2.5 text-[10px] tracking-[0.2em] uppercase"
+                className="text-light/85 text-label tracking-label flex items-center gap-2.5 uppercase"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -292,7 +279,7 @@ function ProgressRail({
         {beats.map((beat, i) => (
           <span
             key={beat.index}
-            className="text-light/60 absolute right-4 -translate-y-1/2 text-[10px] tracking-[0.2em] tabular-nums"
+            className="text-light/60 text-label tracking-label absolute right-4 -translate-y-1/2 tabular-nums"
             style={{ top: `${BEATS[i].from * 100}%` }}
           >
             {beat.index}
@@ -301,7 +288,7 @@ function ProgressRail({
       </div>
       <a
         href={skipTo}
-        className="text-light/60 hover:text-lime pointer-events-auto absolute top-full right-0 mt-6 text-[10px] tracking-[0.2em] whitespace-nowrap uppercase transition-colors"
+        className="text-light/60 hover:text-lime text-label tracking-label pointer-events-auto absolute top-full right-0 mt-6 whitespace-nowrap uppercase transition-colors"
       >
         Skip &#8595;
       </a>
@@ -322,12 +309,12 @@ function TitleBlock({ progress }: { progress: MotionValue<number> }) {
   });
 
   const cell = "border-white/20 px-3 py-2";
-  const label = "block text-[9px] tracking-[0.2em] text-white/45 uppercase";
+  const label = "block text-label tracking-label text-white/60 uppercase";
   return (
-    <dl className="text-light/85 grid grid-cols-[auto_auto] border border-white/20 text-[11px] tracking-[0.06em]">
+    <dl className="text-light/85 text-label grid grid-cols-[auto_auto] border border-white/20 tracking-[0.06em]">
       <div className={cn(cell, "border-r border-b")}>
         <dt className={label}>Drawing</dt>
-        <dd>A-001 · Study model</dd>
+        <dd>Study model</dd>
       </div>
       <div className={cn(cell, "border-b")}>
         <dt className={label}>Scale</dt>

@@ -15,7 +15,6 @@ import { cn } from "@/lib/utils/cn";
 export function Plate({
   src,
   alt,
-  number,
   title,
   meta,
   href,
@@ -26,8 +25,6 @@ export function Plate({
 }: {
   src: string;
   alt: string;
-  /** "Fig. 01", "Plate 03" — whatever the page counts in. */
-  number?: string;
   title: string;
   meta?: string;
   href?: string;
@@ -51,17 +48,12 @@ export function Plate({
       </ImageReveal>
       <figcaption className="border-border mt-4 flex items-baseline justify-between gap-6 border-t pt-3">
         <span className="flex items-baseline gap-4">
-          {number && (
-            <span className="text-muted-light text-[10px] tracking-[0.16em] uppercase tabular-nums">
-              {number}
-            </span>
-          )}
           <span className="font-display group-hover:text-lime-text text-lg tracking-tight transition-colors">
             {title}
           </span>
         </span>
         {meta && (
-          <span className="text-muted shrink-0 text-right text-[10px] tracking-[0.16em] uppercase">
+          <span className="text-muted text-label tracking-label shrink-0 text-right uppercase">
             {meta}
           </span>
         )}
@@ -72,7 +64,7 @@ export function Plate({
   return (
     <figure className={cn("group", className)}>
       {href ? (
-        <Link href={href} className="block" data-cursor-label="View project">
+        <Link href={href} className="block">
           {body}
         </Link>
       ) : (

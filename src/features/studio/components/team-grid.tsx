@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { ImageReveal, Reveal, RevealItem } from "@/components/motion";
+import { ImageReveal } from "@/components/motion";
 import { TEAM } from "@/lib/config/studio";
 
 /**
@@ -18,12 +18,9 @@ export function TeamGrid({
   /** Off for the short version on the home page. */ bios?: boolean;
 }) {
   return (
-    <Reveal
-      stagger
-      className="grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-8 md:gap-y-14 lg:grid-cols-4"
-    >
+    <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-8 md:gap-y-14 lg:grid-cols-4">
       {TEAM.map((member) => (
-        <RevealItem key={member.name} className="group">
+        <div key={member.name} className="group">
           <ImageReveal depth={0} className="bg-surface-muted relative aspect-[4/5] w-full">
             <Image
               src={member.photo}
@@ -37,15 +34,13 @@ export function TeamGrid({
             <h3 className="font-display text-xl leading-tight tracking-tight md:text-2xl">
               {member.name}
             </h3>
-            <p className="text-lime-text mt-2 text-[10px] tracking-[0.16em] uppercase">
-              {member.role}
-            </p>
+            <p className="text-lime-text text-label tracking-label mt-2 uppercase">{member.role}</p>
             {bios && "bio" in member && member.bio && (
               <p className="text-muted mt-4 text-xs leading-relaxed md:text-sm">{member.bio}</p>
             )}
           </div>
-        </RevealItem>
+        </div>
       ))}
-    </Reveal>
+    </div>
   );
 }

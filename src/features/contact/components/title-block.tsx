@@ -1,4 +1,4 @@
-import { DrawRule, Reveal } from "@/components/motion";
+import { DrawRule } from "@/components/motion";
 import { SITE } from "@/lib/config/site";
 
 /**
@@ -9,11 +9,10 @@ import { SITE } from "@/lib/config/site";
  */
 export function TitleBlock() {
   return (
-    <Reveal className="border-foreground relative border">
+    <div className="border-foreground relative border">
       <div className="flex items-start justify-between gap-6 p-6 md:p-8">
         <div>
-          <p className="text-lime-text text-[10px] tracking-[0.2em] uppercase">Studio</p>
-          <p className="font-display mt-3 text-2xl leading-tight tracking-tight md:text-3xl">
+          <p className="font-display text-2xl leading-tight tracking-tight md:text-3xl">
             {SITE.legalName}
           </p>
         </div>
@@ -50,27 +49,24 @@ export function TitleBlock() {
       <div className="text-foreground">
         <DrawRule />
       </div>
-      <div className="flex items-center justify-between gap-6 px-6 py-4 md:px-8">
-        <span className="text-muted-light text-[10px] tracking-[0.2em] uppercase tabular-nums">
-          Sheet C-01
-        </span>
+      <div className="flex items-center justify-end gap-6 px-6 py-4 md:px-8">
         <a
           href={SITE.mapsUrl}
           target="_blank"
           rel="noreferrer"
-          className="hover:text-lime-text text-[10px] tracking-[0.2em] uppercase transition-colors"
+          className="hover:text-lime-text text-label tracking-label uppercase transition-colors"
         >
           Open in maps <span aria-hidden>↗</span>
         </a>
       </div>
-    </Reveal>
+    </div>
   );
 }
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="border-foreground grid grid-cols-[7rem_1fr] border-t md:grid-cols-[9rem_1fr]">
-      <dt className="border-foreground text-muted border-r px-6 py-4 text-[10px] tracking-[0.16em] uppercase md:px-8">
+      <dt className="border-foreground text-muted text-label tracking-label border-r px-6 py-4 uppercase md:px-8">
         {label}
       </dt>
       <dd className="px-6 py-4 leading-relaxed md:px-8">{children}</dd>

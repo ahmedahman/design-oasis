@@ -1,8 +1,6 @@
-import { Reveal } from "@/components/motion";
 import { cn } from "@/lib/utils/cn";
 
 type SectionHeadingProps = {
-  eyebrow?: string;
   title: React.ReactNode;
   lede?: string | string[];
   /** Extra right-column content, below the lede. A numbered index, counts, a CTA. */
@@ -14,7 +12,7 @@ type SectionHeadingProps = {
 };
 
 /**
- * Eyebrow + title + optional lede. One rhythm for every section on the site.
+ * Title + optional lede. One rhythm for every section on the site.
  *
  * Three shapes, because the container is 1600px and a single left column strands
  * half of it:
@@ -27,7 +25,6 @@ type SectionHeadingProps = {
  *   short declarative titles carrying no lede.
  */
 export function SectionHeading({
-  eyebrow,
   title,
   lede,
   aside,
@@ -35,10 +32,6 @@ export function SectionHeading({
   as: Heading = "h2",
   layout = "stacked",
 }: SectionHeadingProps) {
-  const eyebrowEl = eyebrow ? (
-    <p className="text-lime-text mb-5 text-[10px] tracking-[0.2em] uppercase">{eyebrow}</p>
-  ) : null;
-
   /* An array renders as consecutive paragraphs. The home page needs two — what
      the firm is, then how it works — and a lede is a <p>, so it cannot carry
      them itself. */
@@ -53,7 +46,7 @@ export function SectionHeading({
 
   if (layout === "split") {
     return (
-      <Reveal
+      <div
         className={cn(
           "grid gap-x-10 gap-y-8 lg:grid-cols-12",
           /* A lede alone is shorter than its title, so bottom-aligning seats the
@@ -67,7 +60,6 @@ export function SectionHeading({
         )}
       >
         <div className="lg:col-span-7">
-          {eyebrowEl}
           <Heading className="font-display text-4xl leading-[1.08] tracking-tight text-balance md:text-6xl">
             {title}
           </Heading>
@@ -79,31 +71,29 @@ export function SectionHeading({
             {aside && <div className={cn(ledeEl && "mt-8")}>{aside}</div>}
           </div>
         )}
-      </Reveal>
+      </div>
     );
   }
 
   if (layout === "wide") {
     return (
-      <Reveal className={className}>
-        {eyebrowEl}
+      <div className={className}>
         <Heading className="font-display max-w-[68rem] text-5xl leading-[1.04] tracking-tight text-balance md:text-7xl">
           {title}
         </Heading>
         {ledeEl && <div className="mt-8 max-w-xl">{ledeEl}</div>}
         {aside && <div className="mt-10">{aside}</div>}
-      </Reveal>
+      </div>
     );
   }
 
   return (
-    <Reveal className={className}>
-      {eyebrowEl}
+    <div className={className}>
       <Heading className="font-display max-w-3xl text-4xl leading-[1.08] tracking-tight text-balance md:text-6xl">
         {title}
       </Heading>
       {ledeEl && <div className="mt-6 max-w-xl">{ledeEl}</div>}
       {aside && <div className="mt-10">{aside}</div>}
-    </Reveal>
+    </div>
   );
 }

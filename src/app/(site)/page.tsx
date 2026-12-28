@@ -1,9 +1,8 @@
 import Link from "next/link";
 
 import { Section } from "@/components/layout/section";
-import { Parallax, Reveal, RevealItem } from "@/components/motion";
+import { Parallax } from "@/components/motion";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { StatBand } from "@/components/shared/stat-band";
 import { Button } from "@/components/ui/button";
 import { HeroSection } from "@/features/hero/hero-section";
 import { MaterialBoard } from "@/features/materials/components/material-board";
@@ -28,26 +27,22 @@ export default async function HomePage() {
         <Section id="approach" rules>
           <SectionHeading
             layout="split"
-            eyebrow="What we are"
-            title="A developer that designs, not a consultant that advises."
+            title="Architects who also develop"
             lede={[
               SITE.description,
-              "Design Oasis works at the intersection of design excellence, development strategy and investment structuring — so the drawing and the deal are decided together, by the same people.",
+              "Our largest site in design is a 22-hectare golf resort in Kano. We have also designed six high-speed rail terminals across Nigeria.",
             ]}
           />
-          <Reveal delay={0.1} className="mt-14">
-            <StatBand />
-          </Reveal>
         </Section>
 
-        <Section id="work" tone="surface">
+        <Section id="work" tone="muted">
           <div className="flex flex-wrap items-end justify-between gap-8">
-            <SectionHeading layout="stacked" eyebrow="Selected work" title="Recent projects" />
-            <Reveal delay={0.1}>
+            <SectionHeading layout="stacked" title="Recent projects" />
+            <div>
               <Button asChild variant="outline">
                 <Link href={ROUTES.projects}>All projects</Link>
               </Button>
-            </Reveal>
+            </div>
           </div>
 
           <div className="mt-16 grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
@@ -66,79 +61,72 @@ export default async function HomePage() {
           </div>
         </Section>
 
-        <Section id="materials" tone="muted">
+        <Section id="materials">
           <SectionHeading
             layout="split"
-            eyebrow="The sample board"
-            title="Six finishes, chosen before the first wall."
-            lede="Every room in the model above is built from this board. On our projects the palette is set at concept stage and costed alongside the structure, so the finishes are part of the feasibility rather than a late saving."
+            title="Materials in the model"
+            lede="Every surface in the study model at the top of this page uses one of these six finishes."
           />
           <div className="mt-16 md:mt-20">
             <MaterialBoard />
           </div>
         </Section>
 
-        <Section id="how" rules>
+        <Section id="how" tone="muted" rules>
           <SectionHeading
             layout="split"
-            eyebrow="How we work"
-            title="Three ways in."
-            lede="Work reaches us three ways: as a site to develop, a brief to design, or a project to deliver end to end. The route in sets the structure, not the standard."
+            title="What we do"
+            lede="Some clients bring land they want developed. Others need a building designed, or designed and built. Many projects use more than one service."
           />
-          <Reveal stagger className="mt-16 grid gap-x-10 gap-y-14 lg:grid-cols-3">
-            {SERVICES.map((service, i) => (
-              <RevealItem key={service.id} className="border-border border-t pt-7">
-                <p className="text-muted-light text-[10px] tracking-[0.2em] uppercase">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="font-display mt-5 text-3xl leading-tight tracking-tight">
+          <div className="mt-16 grid gap-x-10 gap-y-14 lg:grid-cols-3">
+            {SERVICES.map((service) => (
+              <div key={service.id} className="border-border border-t pt-7">
+                <h3 className="font-display text-3xl leading-tight tracking-tight">
                   {service.title}
                 </h3>
                 <p className="text-muted mt-4">{service.summary}</p>
                 <Link
                   href={`${ROUTES.services}#${service.id}`}
-                  className="text-lime-text hover:text-navy-950 mt-7 inline-block text-xs tracking-[0.12em] uppercase transition-colors"
+                  className="text-lime-text hover:text-foreground mt-7 inline-block text-sm underline-offset-4 transition-colors hover:underline"
                 >
                   Read more
                   <span className="sr-only"> about {service.title}</span>
                 </Link>
-              </RevealItem>
+              </div>
             ))}
-          </Reveal>
+          </div>
         </Section>
 
-        <Section id="people" tone="surface">
+        <Section id="people">
           <div className="flex flex-wrap items-end justify-between gap-8">
             <SectionHeading
               layout="stacked"
-              eyebrow="The studio"
-              title="The people who draw it."
-              lede="An architectural engineer leading a small team of architects and engineers, based in Maitama."
+              title="Our team"
+              lede="Led by Asmau Sani Shaaban, with architects and engineers at our office in Maitama."
             />
-            <Reveal delay={0.1}>
+            <div>
               <Button asChild variant="outline">
-                <Link href={ROUTES.studio}>Meet the studio</Link>
+                <Link href={ROUTES.studio}>About the studio</Link>
               </Button>
-            </Reveal>
+            </div>
           </div>
           <div className="mt-16">
             <TeamGrid bios={false} />
           </div>
         </Section>
 
-        <Section id="landowners" tone="dark" rules>
+        <Section id="landowners" tone="muted" rules>
           <div className="grid items-end gap-12 lg:grid-cols-2">
             <SectionHeading
               layout="stacked"
-              eyebrow="For landowners"
-              title="Your land is the equity. We bring everything else."
-              lede="Design leadership, development planning, financial modelling, investor coordination and execution — structured so you keep upside instead of selling it."
+              title="Have land? Develop it with us"
+              lede="In a joint venture you put in the land. We handle the design, planning, financing and construction, and you take your return as finished units, a share of the profit, cash, or rental income."
             />
-            <Reveal delay={0.1} className="lg:justify-self-end">
+            <div className="lg:justify-self-end">
               <Button asChild variant="accent" size="lg">
-                <Link href={ROUTES.partner}>See how a JV works</Link>
+                <Link href={ROUTES.partner}>How a joint venture works</Link>
               </Button>
-            </Reveal>
+            </div>
           </div>
         </Section>
       </div>

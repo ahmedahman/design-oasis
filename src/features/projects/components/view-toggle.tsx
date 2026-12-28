@@ -30,7 +30,7 @@ export function ViewToggle({
             onClick={() => onChange(option)}
             aria-pressed={active}
             className={cn(
-              "relative rounded-sm px-4 py-2 text-[10px] tracking-[0.16em] uppercase transition-colors",
+              "text-label tracking-label relative rounded-sm px-4 py-2 uppercase transition-colors",
               active ? "text-white" : "text-muted hover:text-foreground",
             )}
           >

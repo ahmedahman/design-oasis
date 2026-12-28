@@ -45,9 +45,9 @@ export function EnquiryForm({ kind }: Props) {
       if (!response.ok) throw new Error("Request failed");
 
       reset();
-      toast.success("Thank you — we'll come back to you shortly.");
+      toast.success("Thanks, your message has been sent. We'll reply by email or phone.");
     } catch {
-      toast.error("That did not send. Try again, or email us directly.");
+      toast.error("Your message didn't send. Please try again, or email us.");
     }
   }
 

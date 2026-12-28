@@ -21,16 +21,14 @@ export const PROJECTS_FIXTURE: Project[] = [
     status: "IN_DESIGN",
     models: ["BOT", "JV"],
     featured: true,
-    summary:
-      "A 22-hectare integrated golf and hospitality development structured under a BOT and joint venture framework.",
+    summary: "A 22-hectare golf and hospitality development in Kano State.",
     body: [
-      "Twenty-two hectares outside Kano, planned as a single integrated destination rather than a hotel with a course attached. The masterplan sets a 200-room hotel, an 18-hole championship course, wellness facilities and an events campus on one continuous landscape, so the water strategy, the drainage and the fairway routing are one design decision rather than four.",
-      "The commercial structure did as much work as the plan. Land came in as equity under a joint venture; the operating assets sit inside a Build–Operate–Transfer term that returns them to the landowner at the end of the concession. That let the project reach a scale neither party could have financed alone.",
-      "Phasing was designed so the hotel and the first nine holes can open and trade while the second phase is still under construction — revenue arrives before the last certificate does.",
+      "The plan includes a hotel of more than 200 rooms, an 18-hole golf course, a wellness centre and event facilities.",
+      "The landowner puts the land into a joint venture as equity. The resort will be built and run under a Build–Operate–Transfer agreement.",
     ],
     facts: [
       { label: "Site area", value: "22 hectares" },
-      { label: "Keys", value: "200+" },
+      { label: "Hotel rooms", value: "200+" },
       { label: "Golf", value: "18 holes" },
       { label: "Structure", value: "BOT + JV" },
     ],
@@ -44,69 +42,27 @@ export const PROJECTS_FIXTURE: Project[] = [
         alt: "Masterplan render of the hotel, clubhouse and golf course from above",
       },
     ],
-    floorPlan: {
-      src: "/plans/kano-golf-resort.svg",
-      alt: "Masterplan drawing of the resort showing the hotel, clubhouse, wellness and events campus",
-      width: 2400,
-      height: 1600,
-      hotspots: [
-        {
-          id: "hotel",
-          x: 0.28,
-          y: 0.36,
-          label: "Hotel",
-          detail:
-            "200+ keys arranged in two wings around a central arrival court, with the ballroom and conference suites at podium level.",
-        },
-        {
-          id: "clubhouse",
-          x: 0.52,
-          y: 0.55,
-          label: "Clubhouse",
-          detail:
-            "Pro shop, locker suites and a terrace restaurant sited on the high point so it reads across the first and tenth tees.",
-        },
-        {
-          id: "wellness",
-          x: 0.71,
-          y: 0.3,
-          label: "Wellness",
-          detail:
-            "Spa, treatment rooms and a 25m lap pool, deliberately set away from the events campus so the two never compete.",
-        },
-        {
-          id: "events",
-          x: 0.4,
-          y: 0.75,
-          label: "Events campus",
-          detail:
-            "A separable venue with its own access road and parking, so large events never route through the hotel lobby.",
-        },
-      ],
-    },
   },
   {
     id: "central-area-tower",
     slug: "central-area-tower",
     title: "Central Area Tower",
-    location: "Central Business District, Abuja",
+    location: "Central Area, Abuja",
     year: "2025",
     sector: "mixed-use",
     status: "IN_PROGRESS",
     models: ["JV"],
     featured: true,
     summary:
-      "Twelve floors combining an EV showroom, retail, serviced apartments and residences, on a JV with landowner equity participation.",
+      "A 12-floor mixed-use building in Abuja's Central Area, with an electric-vehicle showroom, shops, serviced apartments and homes.",
     body: [
-      "A twelve-floor tower in the Central Business District that stacks four different uses and asks each to pay for itself. An electric-vehicle showroom takes the double-height ground plane, retail wraps the first two levels, serviced apartments occupy the middle band and long-stay residences sit at the top where the views are.",
-      "Stacking uses this way is a servicing problem before it is an architectural one. Separate cores, separate refuse routes and separate lift banks were fixed at concept stage — retrofitting them later is what makes mixed-use schemes fail commercially.",
-      "The landowner participates through equity rather than a land sale, taking allocated units on completion alongside a share of the operating income from the serviced floors.",
+      "Twelve floors hold four uses: an electric-vehicle showroom, retail space, serviced apartments and private residences.",
+      "The project is a joint venture, and the landowner holds equity in it.",
     ],
     facts: [
       { label: "Floors", value: "12" },
       { label: "Uses", value: "4" },
       { label: "Structure", value: "JV, landowner equity" },
-      { label: "Status", value: "Under construction" },
     ],
     cover: {
       src: render("central-area-tower"),
@@ -134,16 +90,13 @@ export const PROJECTS_FIXTURE: Project[] = [
     status: "COMPLETED",
     models: ["DESIGN_BUILD"],
     featured: true,
-    summary:
-      "Fully detached villas on premium land, designed around privacy, modern luxury and long-term value appreciation.",
+    summary: "High-end detached villas in Katampe Extension, Abuja, designed around privacy.",
     body: [
-      "Fully detached houses on one of the better-held pieces of land in Katampe Extension. The brief was privacy first: every villa is planned so that no principal room looks into a neighbour's, which on a site this tight is a question of orientation and wall placement rather than fencing.",
-      "Delivered as a turnkey Design & Build contract — one contract, one point of responsibility, from the first sketch to the handover of keys.",
+      "Fully detached villas on a premium plot in Katampe Extension. The design puts privacy first and is meant to hold its value over time.",
     ],
     facts: [
       { label: "Type", value: "Fully detached villas" },
-      { label: "Delivery", value: "Turnkey" },
-      { label: "Completed", value: "2024" },
+      { label: "Location", value: "Katampe Extension" },
     ],
     cover: {
       src: render("katampe-villas"),
@@ -159,45 +112,6 @@ export const PROJECTS_FIXTURE: Project[] = [
         alt: "Living room in white and grey with full-height glazing and sheer curtains",
       },
     ],
-    floorPlan: {
-      src: "/plans/katampe-villas.svg",
-      alt: "Ground floor plan of the villa type",
-      width: 2000,
-      height: 1400,
-      hotspots: [
-        {
-          id: "living",
-          x: 0.33,
-          y: 0.44,
-          label: "Living",
-          detail:
-            "A single open volume opening to the rear terrace, oriented away from the approach so the street never sees into it.",
-        },
-        {
-          id: "kitchen",
-          x: 0.6,
-          y: 0.34,
-          label: "Kitchen",
-          detail:
-            "Working kitchen with a separate prep scullery and its own service entry, kept off the entertaining route.",
-        },
-        {
-          id: "principal",
-          x: 0.72,
-          y: 0.66,
-          label: "Principal suite",
-          detail:
-            "Dressing room, ensuite and a private terrace, placed on the quiet corner of the plot.",
-        },
-        {
-          id: "bq",
-          x: 0.14,
-          y: 0.76,
-          label: "Boys' quarters",
-          detail: "Self-contained accommodation with independent access from the service court.",
-        },
-      ],
-    },
   },
   {
     id: "maitama-boutique-hotels",
@@ -209,13 +123,12 @@ export const PROJECTS_FIXTURE: Project[] = [
     status: "IN_PROGRESS",
     models: ["BOT", "ADVISORY"],
     summary:
-      "High-class hospitality developments with detailed revenue modelling and phased Build–Operate–Transfer structures.",
+      "Boutique hotels in Maitama, Abuja, planned with detailed revenue models and phased Build–Operate–Transfer agreements.",
     body: [
-      "Small, high-specification hotels in Maitama, where plot sizes reward precision over scale. Each scheme was modelled on its own revenue assumptions before a plan was drawn — key count, average rate and food-and-beverage contribution set the envelope, not the other way round.",
-      "Phased BOT structures let the landowner retain the freehold while the operating business carries the construction risk and hands the asset back at the end of term.",
+      "Small, high-end hotels in Maitama. Each one was planned against its own revenue model, with the Build–Operate–Transfer agreement set up in phases.",
     ],
     facts: [
-      { label: "Type", value: "Boutique hospitality" },
+      { label: "Type", value: "Boutique hotels" },
       { label: "Structure", value: "Phased BOT" },
       { label: "Location", value: "Maitama" },
     ],
@@ -239,15 +152,13 @@ export const PROJECTS_FIXTURE: Project[] = [
     sector: "residential",
     status: "COMPLETED",
     models: ["DESIGN_BUILD"],
-    summary: "Five units of modern European terraced houses in an established premium area.",
+    summary: "Five terraced houses in a modern European style in Gwarinpa, Abuja.",
     body: [
-      "Five terraced houses on an infill plot in Gwarinpa, drawn in a restrained European idiom — tall proportions, deep reveals and a limited palette of render, stone and dark metalwork.",
-      "Terraces live or die on the party wall. Acoustic separation and independent services were specified from the outset, so the five houses read as one composition from the street while functioning as five entirely separate homes.",
+      "A row of five terraced houses in a modern European style, in an established part of Gwarinpa.",
     ],
     facts: [
       { label: "Units", value: "5" },
       { label: "Type", value: "Terraced houses" },
-      { label: "Completed", value: "2023" },
     ],
     cover: {
       src: render("gwarinpa-terraces"),
@@ -268,22 +179,18 @@ export const PROJECTS_FIXTURE: Project[] = [
     id: "rail-terminals",
     slug: "rail-terminals",
     title: "High-Speed Rail Terminals",
-    location: "Six locations nationwide",
+    location: "Six sites across Nigeria",
     year: "2023",
     sector: "institutional",
     status: "COMPLETED",
     models: ["DESIGN"],
-    summary:
-      "Six major high-speed rail station terminals designed across Nigeria, delivered to international and regulatory standards.",
+    summary: "Six high-speed rail terminals designed for stations across Nigeria.",
     body: [
-      "Six terminal buildings for the national high-speed rail programme, designed as a family rather than six unrelated stations. A shared structural grammar and a common wayfinding system mean a passenger who learns one terminal can read all six.",
-      "Each building was adapted to its own site, climate and passenger volume while holding the family resemblance — the variation is in span, shading and concourse depth, not in language.",
-      "Delivered to international and Nigerian regulatory standards, alongside rehabilitation and upgrade work on aviation and security infrastructure.",
+      "Design Oasis designed six major terminal buildings for high-speed rail stations in different parts of the country.",
     ],
     facts: [
       { label: "Terminals", value: "6" },
       { label: "Scope", value: "Architectural design" },
-      { label: "Standards", value: "International + regulatory" },
     ],
     cover: {
       src: render("rail-terminals"),

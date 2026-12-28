@@ -71,9 +71,9 @@ design studio worth hiring, and convert landowners into Joint Venture conversati
 - Forms are React Hook Form + Zod v4 via `standardSchemaResolver`. Use `Controller` for
   Radix controls — `watch()`/`setValue()` trips the React Compiler lint.
 - Variants are CVA; class merging is `cn()` from `lib/utils/cn.ts`.
-- The custom cursor is driven by **data attributes**, not context: put
-  `data-cursor-label="View"`, `data-cursor-theme="dark"` or `data-cursor-drag` on any
-  element, including server components. Never add a client wrapper just for the cursor.
+- No custom cursor. Use the native one, with `cursor-grab` on anything that drags.
+- Before writing UI or copy, read `DESIGN.md` §6, the list of patterns that make a
+  site look generated. Project facts come only from the client.
 - Every animation respects `prefers-reduced-motion`, handled inside the motion primitive
   so pages never have to remember.
 - Copy is plain and specific. Say what a thing is, not how excited we are about it.

@@ -14,7 +14,7 @@ const base = {
     .regex(/^[+0-9\s()-]{7,20}$/, "Enter a valid phone number")
     .optional()
     .or(z.literal("")),
-  message: z.string().min(10, "Tell us a little more — at least a sentence"),
+  message: z.string().min(10, "Please write at least a sentence"),
 };
 
 export const contactSchema = z.object({ kind: z.literal("CONTACT"), ...base });

@@ -22,8 +22,8 @@ export function SectorFilter({
         onClick={() => onChange(null)}
         aria-pressed={sector === null}
         className={cn(
-          "py-2 text-[10px] tracking-[0.16em] uppercase transition-colors",
-          sector === null ? "text-foreground" : "text-muted-light hover:text-foreground",
+          "text-label tracking-label py-2 uppercase transition-colors",
+          sector === null ? "text-foreground" : "text-muted hover:text-foreground",
         )}
       >
         All
@@ -37,8 +37,8 @@ export function SectorFilter({
             onClick={() => onChange(active ? null : option.slug)}
             aria-pressed={active}
             className={cn(
-              "py-2 text-[10px] tracking-[0.16em] uppercase transition-colors",
-              active ? "text-foreground" : "text-muted-light hover:text-foreground",
+              "text-label tracking-label py-2 uppercase transition-colors",
+              active ? "text-foreground" : "text-muted hover:text-foreground",
             )}
           >
             {option.label}

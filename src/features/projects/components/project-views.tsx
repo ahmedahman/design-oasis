@@ -29,7 +29,7 @@ function Meta({ project, className }: { project: Project; className?: string }) 
         <h2 className="font-display text-2xl leading-tight tracking-tight">{project.title}</h2>
         <p className="text-muted mt-1.5 text-sm">{project.location}</p>
       </div>
-      <p className="text-muted-light shrink-0 pt-1 text-[10px] tracking-[0.16em] uppercase">
+      <p className="text-muted text-label tracking-label shrink-0 pt-1 uppercase">
         {SECTOR_LABELS[project.sector]}
       </p>
     </div>
@@ -71,11 +71,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((project, i) => (
         <motion.div key={project.id} layout transition={LAYOUT_TRANSITION}>
-          <Link
-            href={ROUTES.project(project.slug)}
-            className="group block"
-            data-cursor-label="View project"
-          >
+          <Link href={ROUTES.project(project.slug)} className="group block">
             <MorphImage
               project={project}
               priority={i < 3}
@@ -103,7 +99,6 @@ export function ProjectList({ projects }: { projects: Project[] }) {
           <Link
             href={ROUTES.project(project.slug)}
             className="border-border group relative flex items-center gap-8 border-b py-7"
-            data-cursor-label="View project"
             onMouseEnter={() => setHovered(project.id)}
             onMouseLeave={() => setHovered(null)}
           >
@@ -122,10 +117,10 @@ export function ProjectList({ projects }: { projects: Project[] }) {
             </div>
 
             <p className="text-muted hidden shrink-0 text-sm md:block">{project.location}</p>
-            <p className="text-muted-light w-40 shrink-0 text-right text-[10px] tracking-[0.16em] uppercase max-lg:hidden">
+            <p className="text-muted text-label tracking-label w-40 shrink-0 text-right uppercase max-lg:hidden">
               {SECTOR_LABELS[project.sector]}
             </p>
-            <p className="text-muted-light shrink-0 text-sm tabular-nums">{project.year}</p>
+            <p className="text-muted shrink-0 text-sm tabular-nums">{project.year}</p>
 
             <span
               aria-hidden
@@ -146,9 +141,7 @@ export function ProjectSlider({ projects }: { projects: Project[] }) {
     <motion.div
       layout
       transition={LAYOUT_TRANSITION}
-      className="-mx-gutter [scrollbar-width:none] overflow-x-auto pb-4 [&::-webkit-scrollbar]:hidden"
-      data-cursor-drag
-      data-cursor-label="Drag"
+      className="-mx-gutter cursor-grab [scrollbar-width:none] overflow-x-auto pb-4 active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
     >
       <div className="px-gutter flex w-max gap-6">
         {projects.map((project, i) => (
@@ -156,7 +149,6 @@ export function ProjectSlider({ projects }: { projects: Project[] }) {
             key={project.id}
             href={ROUTES.project(project.slug)}
             className="group block w-[78vw] shrink-0 md:w-[52vw] lg:w-[38vw]"
-            data-cursor-label="View project"
           >
             <MorphImage
               project={project}

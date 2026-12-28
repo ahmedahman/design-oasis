@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist } from "next/font/google";
+import { Archivo, Geist } from "next/font/google";
 import { Toaster } from "sonner";
 
-import { Cursor, SmoothScroll } from "@/components/motion";
+import { SmoothScroll } from "@/components/motion";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { OrganizationSchema } from "@/components/shared/organization-schema";
 import { SITE } from "@/lib/config/site";
 
 import "./globals.css";
 
-/* Fraunces for display, Geist for UI — high-contrast serif over a clean
-   neo-grotesque. Both behind tokens, so swapping either is a two-line change. */
-const fraunces = Fraunces({
+/* Archivo for headings, set light and tight; Geist for everything else. A
+   grotesk rather than a serif on purpose: a display serif on a cream ground is
+   now one of the looks that reads as generated. Both sit behind tokens, so
+   swapping either is a two-line change. */
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-archivo",
   display: "swap",
-  axes: ["SOFT", "WONK", "opsz"],
 });
 
 const geist = Geist({
@@ -27,21 +28,21 @@ const geist = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — ${SITE.tagline}`,
+    default: `${SITE.name}: ${SITE.summary}`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.tagline}`,
+    title: `${SITE.name}: ${SITE.summary}`,
     description: SITE.description,
     locale: "en_NG",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0C2E",
+  themeColor: "#0C1524",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
        property resolves in the scope where it is DECLARED, not where it is
        used. On <body> the tokens would compute to invalid and every
        `font-display` would silently fall back. */
-    <html lang="en" className={`${fraunces.variable} ${geist.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${geist.variable}`}>
       <head>
         {/* Motion serialises its `initial` styles into the SSR HTML, so every
             reveal ships as opacity:0. With JS the observer corrects that in a
@@ -64,7 +65,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <OrganizationSchema />
         <MotionProvider>
           <SmoothScroll />
-          <Cursor />
           {children}
         </MotionProvider>
         <Toaster position="bottom-right" closeButton />

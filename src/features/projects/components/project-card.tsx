@@ -29,11 +29,7 @@ export function ProjectCard({
   sizes?: string;
 }) {
   return (
-    <Link
-      href={ROUTES.project(project.slug)}
-      className={cn("group block", className)}
-      data-cursor-label="View project"
-    >
+    <Link href={ROUTES.project(project.slug)} className={cn("group block", className)}>
       <Tilt className="group-hover:shadow-raised transition-shadow duration-500">
         <ImageReveal
           className={cn(
@@ -61,7 +57,7 @@ export function ProjectCard({
           <h3 className="font-display text-2xl leading-tight tracking-tight">{project.title}</h3>
           <p className="text-muted mt-1.5 text-sm">{project.location}</p>
         </div>
-        <p className="text-muted-light shrink-0 pt-1 text-[10px] tracking-[0.16em] uppercase">
+        <p className="text-muted text-label tracking-label shrink-0 pt-1 uppercase">
           {SECTOR_LABELS[project.sector]}
         </p>
       </div>

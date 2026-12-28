@@ -9,7 +9,6 @@ import { SectionHeading } from "@/components/shared/section-heading";
  * with nothing beside it to balance the measure.
  */
 export function PageHeader({
-  eyebrow,
   title,
   lede,
   aside,
@@ -18,7 +17,6 @@ export function PageHeader({
   rules = true,
   layout = "split",
 }: {
-  eyebrow?: string;
   title: React.ReactNode;
   lede?: string;
   aside?: React.ReactNode;
@@ -30,14 +28,7 @@ export function PageHeader({
 }) {
   return (
     <Section rules={rules} className="pt-header-offset pb-12 md:pb-16">
-      <SectionHeading
-        as="h1"
-        layout={layout}
-        eyebrow={eyebrow}
-        title={title}
-        lede={lede}
-        aside={aside}
-      />
+      <SectionHeading as="h1" layout={layout} title={title} lede={lede} aside={aside} />
       {media && <div className="mt-14 md:mt-20">{media}</div>}
       {children}
     </Section>

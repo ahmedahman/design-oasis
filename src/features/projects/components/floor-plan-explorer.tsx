@@ -144,8 +144,6 @@ export function FloorPlanExplorer({ plan }: { plan: FloorPlan }) {
         aria-label={`Floor plan: ${plan.alt}. Use arrow keys to pan, plus and minus to zoom, escape to reset.`}
         tabIndex={0}
         onKeyDown={onKeyDown}
-        data-cursor-drag={zoomed ? true : undefined}
-        data-cursor-label={zoomed ? "Drag" : undefined}
       >
         <motion.div
           className={cn("absolute inset-0", zoomed && "cursor-grab active:cursor-grabbing")}
@@ -173,12 +171,12 @@ export function FloorPlanExplorer({ plan }: { plan: FloorPlan }) {
               key={hotspot.id}
               type="button"
               onClick={() => setActive(hotspot)}
-              aria-label={`${hotspot.label} — show detail`}
+              aria-label={`Show detail: ${hotspot.label}`}
               className="group absolute -translate-x-1/2 -translate-y-1/2 p-3"
               style={{ left: `${hotspot.x * 100}%`, top: `${hotspot.y * 100}%` }}
             >
               <span className="bg-lime ring-lime/30 group-hover:ring-lime/60 block size-3 rounded-full ring-4 transition-all group-hover:scale-125" />
-              <span className="bg-navy-950 pointer-events-none absolute top-1/2 left-8 -translate-y-1/2 rounded-sm px-2.5 py-1 text-[10px] tracking-[0.14em] whitespace-nowrap text-white uppercase opacity-0 transition-opacity group-hover:opacity-100">
+              <span className="bg-navy-950 text-label tracking-label pointer-events-none absolute top-1/2 left-8 -translate-y-1/2 rounded-sm px-2.5 py-1 whitespace-nowrap text-white uppercase opacity-0 transition-opacity group-hover:opacity-100">
                 {hotspot.label}
               </span>
             </button>
@@ -192,7 +190,7 @@ export function FloorPlanExplorer({ plan }: { plan: FloorPlan }) {
               <button
                 type="button"
                 onClick={() => setActive(null)}
-                className="text-muted hover:text-foreground px-2 py-1 text-[10px] tracking-[0.16em] uppercase"
+                className="text-muted hover:text-foreground text-label tracking-label px-2 py-1 uppercase"
               >
                 Close
               </button>

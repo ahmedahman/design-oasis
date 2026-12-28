@@ -26,7 +26,7 @@ Copy `.env.example` to `.env.local`. Everything runs without any of it set.
 | ------------------ | ---------------------------------------------------------------------- |
 | `/`                | Scroll-driven study-model hero, featured work, sample board, JV teaser |
 | `/projects`        | Slider ↔ grid ↔ list morph, filterable by sector                       |
-| `/projects/[slug]` | Gallery, facts, drag-to-explore floor plan, next project               |
+| `/projects/[slug]` | Cover, facts, gallery, next project                                    |
 | `/services`        | Design & Build · Development · Architecture                            |
 | `/partner`         | The landowner track: JV structure, returns, land submission            |
 | `/studio`          | Vision, mission, values, team, corporate detail                        |
@@ -52,5 +52,5 @@ The short version:
 ## Content
 
 Push 1 runs on fixtures — there is no CMS. Project content and renders are real, taken
-from the company profile; the hero study model and the floor plans are placeholders.
+from the company profile; the hero study model is a placeholder. No floor plans are shown until the client supplies real drawings.
 `DESIGN.md` §7 lists every one and where it lives.

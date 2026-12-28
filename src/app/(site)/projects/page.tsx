@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { Section } from "@/components/layout/section";
 import { PageHeader } from "@/components/layout/page-header";
-import { MetaStats } from "@/components/shared/meta-stats";
 import { ProjectsIndex } from "@/features/projects/components/projects-index";
 import { parseView } from "@/features/projects/lib/views";
 import { SECTORS, type SectorSlug } from "@/lib/config/sectors";
@@ -11,7 +10,7 @@ import { getProjects, getUsedSectors } from "@/lib/data/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Selected work from Design Oasis — luxury residential, hospitality, mixed-use, resort and institutional developments across Nigeria.",
+    "Projects by Design Oasis: homes, hotels, mixed-use buildings, a golf resort and rail terminals across Nigeria.",
 };
 
 function parseSector(value: string | undefined): SectorSlug | null {
@@ -26,25 +25,11 @@ export default async function ProjectsPage({
   const params = await searchParams;
   const [projects, available] = await Promise.all([getProjects(), getUsedSectors()]);
 
-  // Counted from the data rather than written down, so the figures cannot drift
-  // out of step with the fixtures.
-  const models = new Set(projects.flatMap((project) => project.models));
-
   return (
     <>
       <PageHeader
-        eyebrow="Selected work"
         title="Projects"
-        lede="Residential, hospitality, mixed-use and institutional work across Abuja, Kano and beyond — each one carrying the development model it was built under."
-        aside={
-          <MetaStats
-            stats={[
-              { value: String(projects.length), label: "Projects" },
-              { value: String(available.length), label: "Sectors" },
-              { value: String(models.size), label: "Development models" },
-            ]}
-          />
-        }
+        lede="Homes, hotels, a mixed-use tower, a golf resort and rail terminals. Each project lists how it was structured, such as a joint venture or design and build."
       />
       <Section className="pt-0">
         <ProjectsIndex

@@ -19,8 +19,11 @@
   --color-surface: #ffffff;
   --color-surface-muted: #f1eee8;
 
-  /* Ground — the logo navy, deepened for scrims, footer and dark bands */
-  --color-navy-950: #0b0c2e;
+  /* Ground. 900 is the logo navy itself, kept for the mark and small accents.
+     950 is the deep ground for the hero and footer: the logo navy taken down
+     to an ink and turned away from violet, so large dark areas read as drafting
+     ink rather than a screen in dark mode. */
+  --color-navy-950: #0c1524;
   --color-navy-900: #1b1b6e;
   --color-navy-800: #2a2a82;
   --color-navy-700: #3d3d9c;
@@ -41,9 +44,8 @@
   --color-border-strong: #d3ccc0;
 
   /* Text */
-  --color-foreground: #14152e;
+  --color-foreground: #111a2b;
   --color-muted: #6e6b66;
-  --color-muted-light: #6e6960;
 
   /* Feedback */
   --color-success: #15803d;
@@ -52,7 +54,11 @@
   --color-danger-bg: #fee2e2;
 
   /* Type */
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  /* The small set-in-caps label: drawing particulars, figure numbers, table
+     heads. 12px is the floor; anything smaller stops being read on a phone. */
+  --text-label: 0.75rem;
+  --tracking-label: 0.12em;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
   /* Radii — restrained. This is architecture, not a consumer app. */
@@ -61,17 +67,15 @@
   --radius-2xl: 0.75rem;
 
   /* Elevation — never add anything heavier */
-  --shadow-card: 0 1px 2px rgb(11 12 46 / 0.04), 0 4px 16px rgb(11 12 46 / 0.06);
-  --shadow-raised: 0 2px 4px rgb(11 12 46 / 0.06), 0 12px 32px rgb(11 12 46 / 0.1);
-  --shadow-modal: 0 24px 64px rgb(11 12 46 / 0.28);
+  --shadow-card: 0 1px 2px rgb(12 21 36 / 0.04), 0 4px 16px rgb(12 21 36 / 0.06);
+  --shadow-raised: 0 2px 4px rgb(12 21 36 / 0.06), 0 12px 32px rgb(12 21 36 / 0.1);
+  --shadow-modal: 0 24px 64px rgb(12 21 36 / 0.28);
 
   /* Site chrome */
   --spacing-gutter: 1.25rem;
   --spacing-header: 5rem;
   /* Header height plus breathing room, for the first section on inner pages. */
   --spacing-header-offset: 9rem;
-  /* The floating image a <HoverPreview> list carries beside the pointer. */
-  --spacing-preview: 22rem;
   /* One frame in a <DriftRow> strip. */
   --spacing-strip: 26rem;
 }
@@ -130,7 +134,8 @@
 
   /* The display face carries its own tighter rhythm wherever it is applied. */
   .font-display {
-    letter-spacing: -0.02em;
+    font-weight: 300;
+    letter-spacing: -0.03em;
   }
 
   ::selection {
@@ -203,14 +208,14 @@
   background-image:
     linear-gradient(
       to bottom,
-      rgb(11 12 46 / 0.68) 0%,
-      rgb(11 12 46 / 0.3) 9%,
-      rgb(11 12 46 / 0.06) 22%,
-      rgb(11 12 46 / 0.04) 48%,
-      rgb(11 12 46 / 0.4) 76%,
-      rgb(11 12 46 / 0.74) 100%
+      rgb(12 21 36 / 0.68) 0%,
+      rgb(12 21 36 / 0.3) 9%,
+      rgb(12 21 36 / 0.06) 22%,
+      rgb(12 21 36 / 0.04) 48%,
+      rgb(12 21 36 / 0.4) 76%,
+      rgb(12 21 36 / 0.74) 100%
     ),
-    linear-gradient(to right, rgb(11 12 46 / 0.34) 0%, rgb(11 12 46 / 0.12) 45%, transparent 74%);
+    linear-gradient(to right, rgb(12 21 36 / 0.34) 0%, rgb(12 21 36 / 0.12) 45%, transparent 74%);
 }
 
 /* The project cover is a different job: a static image carrying copy along its
@@ -222,22 +227,22 @@
   background-image:
     linear-gradient(
       to top,
-      rgb(11 12 46 / 0.9) 0%,
-      rgb(11 12 46 / 0.78) 28%,
-      rgb(11 12 46 / 0.6) 46%,
-      rgb(11 12 46 / 0.3) 66%,
-      rgb(11 12 46 / 0.12) 84%,
-      rgb(11 12 46 / 0.25) 100%
+      rgb(12 21 36 / 0.9) 0%,
+      rgb(12 21 36 / 0.78) 28%,
+      rgb(12 21 36 / 0.6) 46%,
+      rgb(12 21 36 / 0.3) 66%,
+      rgb(12 21 36 / 0.12) 84%,
+      rgb(12 21 36 / 0.25) 100%
     ),
-    linear-gradient(to right, rgb(11 12 46 / 0.3) 0%, transparent 45%);
+    linear-gradient(to right, rgb(12 21 36 / 0.3) 0%, transparent 45%);
 }
 
 /* Seats a caption over a project image. */
 @utility bg-card-scrim {
   background-image: linear-gradient(
     to top,
-    rgb(11 12 46 / 0.82) 0%,
-    rgb(11 12 46 / 0.42) 30%,
+    rgb(12 21 36 / 0.82) 0%,
+    rgb(12 21 36 / 0.42) 30%,
     transparent 65%
   );
 }
@@ -245,7 +250,7 @@
 /* The vignette that seats the WebGL scene in the hero, lifted from the Pinnacl
    reference — it stops the canvas edges reading as a pasted rectangle. */
 @utility shadow-scene-vignette {
-  box-shadow: inset 0 0 200px 60px rgb(11 12 46 / 0.55);
+  box-shadow: inset 0 0 200px 60px rgb(12 21 36 / 0.55);
 }
 
 /* ---------------------------------------------------------------------------

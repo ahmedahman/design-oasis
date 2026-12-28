@@ -20,9 +20,12 @@ export const SITE = {
   name: "Design Oasis",
   legalName: "Design Oasis Limited",
   shortName: "Design Oasis",
+  /** The company's own motto, from its profile. Footer only. */
   tagline: "Sustainability · Innovation · Value",
+  /** What the firm is, in the few words a browser tab or a search result shows. */
+  summary: "Architecture and real estate development in Abuja",
   description:
-    "A Nigerian real estate development and architectural firm turning land into high-performing assets — luxury residential, hospitality, commercial and mixed-use, delivered through design-led joint ventures.",
+    "Design Oasis is an architecture and real estate development firm in Maitama, Abuja. We design and build homes, hotels, offices and mixed-use buildings, often in a joint venture with the landowner.",
   url: resolveSiteUrl(),
   email: "designoasislimited@gmail.com",
   phoneDisplay: "+234 817 556 2004",
@@ -45,11 +48,3 @@ export const SITE = {
     linkedin: "https://linkedin.com/company/designoasislimited",
   },
 } as const;
-
-/** Proof points. Numbers stated plainly — no adjectives doing the work. */
-export const STATS = [
-  { value: "22ha", label: "Largest development under design" },
-  { value: "6", label: "Rail terminals designed nationwide" },
-  { value: "4", label: "Development models offered" },
-  { value: "2", label: "Core markets: Abuja and Lagos" },
-] as const;

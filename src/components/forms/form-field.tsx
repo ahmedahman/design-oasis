@@ -28,7 +28,7 @@ export function FormField({
 
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <label htmlFor={id} className="text-[10px] tracking-[0.16em] uppercase">
+      <label htmlFor={id} className="text-label tracking-label uppercase">
         {label}
         {required && (
           <span className="text-danger ml-1" aria-hidden>

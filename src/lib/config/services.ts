@@ -5,11 +5,10 @@
 export const SERVICES = [
   {
     id: "development",
-    title: "Real Estate Development",
-    subtitle: "Joint venture & direct development",
+    title: "Real estate development",
     project: "central-area-tower",
     summary:
-      "Design Oasis acts as a development partner, not a consultant — carrying the project from land to completed asset.",
+      "We develop land with its owner as a partner, from the first feasibility study to a finished building.",
     points: [
       "Landowner–developer joint ventures",
       "Equity-based land contribution models",
@@ -19,11 +18,10 @@ export const SERVICES = [
   },
   {
     id: "design-build",
-    title: "Design & Build",
-    subtitle: "Turnkey projects",
+    title: "Design and build",
     project: "gwarinpa-terraces",
     summary:
-      "One contract, one point of responsibility, from the first sketch to the handover of keys.",
+      "We design the building and manage its construction under one contract, so you deal with one company from start to finish.",
     points: [
       "End-to-end delivery under single-point responsibility",
       "Cost planning and value engineering",
@@ -33,11 +31,9 @@ export const SERVICES = [
   },
   {
     id: "architecture",
-    title: "Architecture & Master Planning",
-    subtitle: "Design leadership",
+    title: "Architecture and master planning",
     project: "katampe-villas",
-    summary:
-      "The design practice the rest of the business is built on — from a single villa to a 22-hectare masterplan.",
+    summary: "Building design and master planning, from a single villa to a 22-hectare resort.",
     points: [
       "Conceptual and schematic design",
       "Urban and estate master planning",

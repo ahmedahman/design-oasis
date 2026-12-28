@@ -1,5 +1,4 @@
 import { RevealText } from "@/components/motion";
-import { SITE } from "@/lib/config/site";
 
 import { Hero, type HeroBeat } from "./hero";
 
@@ -14,20 +13,17 @@ import { Hero, type HeroBeat } from "./hero";
 const BEATS: readonly [HeroBeat, HeroBeat, HeroBeat] = [
   {
     index: "01",
-    label: "The site",
-    lines: ["Land becomes", "an asset when", "someone designs it."],
+    lines: ["We design and", "develop property", "across Nigeria"],
   },
   {
     index: "02",
-    label: "The structure",
-    lines: ["The drawing and", "the deal, decided", "together."],
-    body: "Design, development planning, financial modelling and delivery sit with one team, so a change to the plan is costed the same day.",
+    lines: ["Design and", "finance under", "one roof"],
+    body: "The same firm does the architecture, the development planning and the financial modelling, so you are not passing a project between consultants.",
   },
   {
     index: "03",
-    label: "The interior",
-    lines: ["Through to", "the last finish."],
-    body: "The people who set out the walls specify what goes between them: stone, timber, light, the room at dusk.",
+    lines: ["A study model,", "floor by floor"],
+    body: "This villa is not a client project. We built the model to show how a house goes together, from the site plan to the furniture.",
   },
 ];
 
@@ -35,7 +31,6 @@ export function HeroSection() {
   return (
     <Hero
       beats={BEATS}
-      eyebrow={SITE.tagline}
       heading={
         <RevealText
           as="h1"
