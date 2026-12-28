@@ -1,6 +1,6 @@
 "use client";
 
-import { Block, useStage } from "./stage";
+import { Block, useStage } from "@/components/three/stage";
 
 /**
  * Furniture at true size, in metres, so the rooms read at the right scale from

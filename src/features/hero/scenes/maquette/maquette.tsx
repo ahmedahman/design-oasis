@@ -6,11 +6,23 @@ import type { MotionValue } from "motion/react";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
+import { damp } from "@/components/three/math";
+import { readPalette } from "@/components/three/palette";
+import { Stage, useStage } from "@/components/three/stage";
+
 import { Building } from "./building";
-import { readPalette } from "./palette";
+import { LiveContext, type Live } from "./live";
 import { Site } from "./site";
-import { LiveContext, Stage, useStage, type Live } from "./stage";
-import { cameraAt, duskAt, explodeAt, hourAt, roofOffAt, smoothstep, sunAt } from "./timeline";
+import {
+  buildAt,
+  cameraAt,
+  duskAt,
+  explodeAt,
+  hourAt,
+  roofOffAt,
+  smoothstep,
+  sunAt,
+} from "./timeline";
 
 /** What the DOM hands the scene: pointer position and the turntable. Mutable, read per frame. */
 export type HeroInput = {
@@ -31,8 +43,6 @@ export function createHeroInput(): HeroInput {
 }
 
 const DEG = Math.PI / 180;
-/** Frame-rate independent damping factor. */
-const damp = (rate: number, dt: number) => 1 - Math.exp(-rate * dt);
 
 type MaquetteProps = {
   progress: MotionValue<number>;
@@ -59,7 +69,7 @@ function Director({
   children,
 }: MaquetteProps & { children: React.ReactNode }) {
   const { palette } = useStage();
-  const live = useRef<Live>({ explode: 0, dusk: 0, roofOff: 0 });
+  const live = useRef<Live>({ build: 1, explode: 0, dusk: 0, roofOff: 0 });
   /* The turntable's own state. The DOM only ever adds to `input.drag`; this
      consumes the difference, so neither side writes to the other's object. */
   const table = useRef({ turn: 0, velocity: 0, seen: 0, wasDragging: false });
@@ -110,7 +120,8 @@ function Director({
     );
     state.camera.lookAt(tx, ty, tz);
 
-    // Storeys and dusk.
+    // Build, storeys and dusk.
+    live.current.build = buildAt(s.p);
     live.current.explode = explodeAt(s.p);
     live.current.dusk = duskAt(s.p);
     live.current.roofOff = roofOffAt(s.p);

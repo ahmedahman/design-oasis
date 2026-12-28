@@ -52,9 +52,12 @@ design studio worth hiring, and convert landowners into Joint Venture conversati
 
 8. **Routes come from `lib/constants/routes.ts`.** No magic strings.
 
-9. **three.js is confined to `features/hero/`.** Nothing outside that folder may import
-   from `three` or `@react-three/*`, and the scene is always loaded through
-   `next/dynamic` with `ssr: false` behind a poster image.
+9. **three.js lives in three places only:** the model kit in `components/three/`, the
+   hero in `features/hero/`, and a feature's `scenes/` folder. Nothing else may import
+   `three`, `@react-three/*` or the kit (apart from its two DOM-only modules,
+   `model-frame` and `use-webgl-support`). Every scene loads through `next/dynamic` with
+   `ssr: false` behind a poster image, using `ModelFrame` outside the hero. ESLint
+   enforces this.
 
 10. **`lint`, `typecheck` and `build` must all pass** before work is done.
 

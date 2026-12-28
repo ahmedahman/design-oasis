@@ -8,9 +8,11 @@ import { TEAM } from "@/lib/config/studio";
  * against four different backgrounds, so they are shown in monochrome to sit
  * together as one set, and take their colour back when you rest on them.
  *
- * The crops are already 4:5 at the full height of the source photographs, and
- * several of those are framed tight to the crown, so the frame holds them still
- * (`depth={0}`): the usual drift overscans the image and would trim the heads.
+ * The portraits in the company profile are cut off at the top of the head, so
+ * they are framed wide (4:3), as the profile itself sets them: more shoulders
+ * and background make the cut read as a crop rather than a mistake. The frame
+ * holds them still (`depth={0}`), because the usual drift overscans the image
+ * and would trim them further. Replace with full headshots when they arrive.
  */
 export function TeamGrid({
   bios = true,
@@ -21,13 +23,13 @@ export function TeamGrid({
     <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-8 md:gap-y-14 lg:grid-cols-4">
       {TEAM.map((member) => (
         <div key={member.name} className="group">
-          <ImageReveal depth={0} className="bg-surface-muted relative aspect-[4/5] w-full">
+          <ImageReveal depth={0} className="bg-surface-muted relative aspect-[4/3] w-full">
             <Image
               src={member.photo}
               alt={`Portrait of ${member.name}`}
               fill
               sizes="(max-width: 1024px) 50vw, 25vw"
-              className="object-cover grayscale transition-[filter] duration-700 group-hover:grayscale-0"
+              className="object-cover object-top grayscale transition-[filter] duration-700 group-hover:grayscale-0"
             />
           </ImageReveal>
           <div className="border-border mt-5 border-t pt-5">

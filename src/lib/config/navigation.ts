@@ -4,6 +4,7 @@ export type NavItem = { label: string; href: string };
 
 /** Navigation is data, not markup — SiteHeader and SiteFooter both render from here. */
 export const MAIN_NAV: NavItem[] = [
+  { label: "Home", href: ROUTES.home },
   { label: "Projects", href: ROUTES.projects },
   { label: "Services", href: ROUTES.services },
   { label: "Partner", href: ROUTES.partner },
@@ -44,6 +45,12 @@ export const FOOTER_NAV: { title: string; items: NavItem[] }[] = [
     ],
   },
 ];
+
+/** Whether a nav item is the current page. Home matches only itself, since every
+ *  path starts with "/". */
+export function isActiveNav(href: string, pathname: string): boolean {
+  return href === ROUTES.home ? pathname === href : pathname.startsWith(href);
+}
 
 /**
  * Routes whose first section is a full-bleed dark image, so the header starts

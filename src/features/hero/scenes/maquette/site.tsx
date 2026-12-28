@@ -3,8 +3,10 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 
+import { Slab, useStage } from "@/components/three/stage";
+
 import { Tree } from "./furniture";
-import { Slab, useStage } from "./stage";
+import { Step } from "./live";
 
 /**
  * The plinth and the site it carries.
@@ -177,9 +179,11 @@ export function Site() {
       <Slab x={[-W / 2, W / 2]} z={[-D / 2, -10]} y={0} h={0.12} material="foliage" />
       <Slab x={[-W / 2, -13.2]} z={[-10, 6.5]} y={0} h={0.12} material="foliage" />
 
-      {/* Podium in travertine, oak deck to the front. */}
-      <Slab x={[-12, 12.4]} z={[-7.5, 7.5]} y={0} h={0.4} material="travertine" />
-      <Slab x={[-12, 12.4]} z={[7.5, 10.8]} y={0} h={0.3} material="oak" />
+      {/* Podium in travertine, oak deck to the front: the first thing built. */}
+      <Step step="podium">
+        <Slab x={[-12, 12.4]} z={[-7.5, 7.5]} y={0} h={0.4} material="travertine" />
+        <Slab x={[-12, 12.4]} z={[7.5, 10.8]} y={0} h={0.3} material="oak" />
+      </Step>
 
       {/* Lap pool, running under the cantilever. */}
       <Slab x={[12.4, 19.2]} z={[-5.4, 10.8]} y={0} h={0.1} material="travertine" />

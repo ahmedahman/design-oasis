@@ -6,6 +6,7 @@ import { Plate } from "@/components/shared/plate";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { EnquiryForm } from "@/features/enquiries/components/enquiry-form";
 import { JvDiagram } from "@/features/partner/components/jv-diagram";
+import { JvModel } from "@/features/partner/components/jv-model";
 import { ADVANTAGES, RETURN_OPTIONS } from "@/lib/config/partner";
 import { ROUTES } from "@/lib/constants/routes";
 import { getProjectBySlug } from "@/lib/data/projects";
@@ -49,7 +50,8 @@ export default async function PartnerPage() {
           title="How a joint venture works"
           lede="You contribute the land and we contribute the work. Both go into a project company, and the terms are agreed in writing before design starts."
         />
-        <div className="mt-16 md:mt-20">
+        <JvModel className="mt-12 aspect-[4/3] w-full md:mt-16 lg:aspect-[2/1]" />
+        <div className="mt-12 md:mt-16">
           <JvDiagram returnsHref="#returns" />
         </div>
       </Section>

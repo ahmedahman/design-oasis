@@ -4,29 +4,28 @@
  * Pure functions, no three.js and no React, so the whole choreography reads in
  * one place and the DOM overlay can share the same beats as the camera.
  *
- *   0.00 ─ 0.30   Arrival. Three-quarter view, morning sun, the model whole.
- *   0.30 ─ 0.62   Structure. The model lifts apart into an exploded view, the
+ *   0.00 ─ 0.20   Arrival. Three-quarter view, morning sun, the model whole.
+ *   0.20 ─ 0.27   The model is taken back to its bare site, top down.
+ *   0.28 ─ 0.50   Build. It goes up again in site order: podium, columns,
+ *                 floor slabs, walls, glass, furniture. The camera drops low
+ *                 enough to see under each slab as it is set.
+ *   0.53 ─ 0.74   Structure. The model lifts apart into an exploded view, the
  *                 camera rises to look into each floor.
- *   0.66 ─ 1.00   Interior. The storeys close up, the roof lifts away, dusk
+ *   0.76 ─ 1.00   Interior. The storeys close up, the roof lifts away, dusk
  *                 falls and the lamps come on — the camera looks down into
  *                 the furnished first floor.
  */
 
-export const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+import { clamp01, lerp, smoothstep } from "@/components/three/math";
 
-/** Hermite smoothstep between two edges. */
-export const smoothstep = (a: number, b: number, v: number) => {
-  const t = clamp01((v - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
-
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+export { smoothstep };
 
 /** The windows the DOM story uses. Shared so copy and camera can never drift. */
 export const BEATS = [
-  { id: "site", from: 0, to: 0.26 },
-  { id: "structure", from: 0.34, to: 0.62 },
-  { id: "interior", from: 0.72, to: 1 },
+  { id: "site", from: 0, to: 0.19 },
+  { id: "build", from: 0.27, to: 0.5 },
+  { id: "structure", from: 0.58, to: 0.74 },
+  { id: "interior", from: 0.82, to: 1 },
 ] as const;
 
 type Shot = {
@@ -43,8 +42,9 @@ type Shot = {
    interpolation is smoothstepped per segment so every shot eases in and out. */
 const SHOTS: Shot[] = [
   { at: 0, azimuth: 34, elevation: 22, distance: 100, target: [1, 3.2, 0] },
-  { at: 0.3, azimuth: 52, elevation: 26, distance: 96, target: [1.5, 4.5, 0] },
-  { at: 0.62, azimuth: 68, elevation: 30, distance: 118, target: [1.5, 9.5, 0] },
+  { at: 0.26, azimuth: 24, elevation: 17, distance: 96, target: [1.5, 3, 0] },
+  { at: 0.5, azimuth: 46, elevation: 21, distance: 94, target: [1.5, 4, 0] },
+  { at: 0.74, azimuth: 68, elevation: 30, distance: 118, target: [1.5, 9.5, 0] },
   { at: 1, azimuth: 24, elevation: 50, distance: 68, target: [2.5, 4.6, -0.5] },
 ];
 
@@ -73,18 +73,28 @@ export function cameraAt(p: number): CameraState {
   };
 }
 
+/**
+ * How much of the model is built, 0 bare site → 1 finished. It starts whole,
+ * is taken back to the site after the opening beat, and goes up again through
+ * the build beat. The order things appear in is set by each piece's <Phase>.
+ */
+export function buildAt(p: number): number {
+  if (p < 0.27) return 1 - clamp01((p - 0.2) / 0.065);
+  return clamp01((p - 0.28) / 0.22);
+}
+
 /** 0 = the model whole, 1 = fully exploded. */
-export const explodeAt = (p: number) => smoothstep(0.3, 0.58, p);
+export const explodeAt = (p: number) => smoothstep(0.53, 0.72, p);
 
 /**
  * 0 → 1 across the interior beat: the storeys settle back together and the
  * roof lifts clear out of frame, leaving the presentation-model view — looking
  * down into furnished rooms with the lid off.
  */
-export const roofOffAt = (p: number) => smoothstep(0.66, 0.9, p);
+export const roofOffAt = (p: number) => smoothstep(0.77, 0.93, p);
 
 /** 0 = daylight, 1 = dusk with the lamps on. */
-export const duskAt = (p: number) => smoothstep(0.7, 0.94, p);
+export const duskAt = (p: number) => smoothstep(0.8, 0.96, p);
 
 /**
  * Clock time of the sun study, in decimal hours: 07:10 on arrival to 18:40 at

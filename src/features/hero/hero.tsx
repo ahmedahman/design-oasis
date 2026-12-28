@@ -20,7 +20,11 @@ import { cn } from "@/lib/utils/cn";
 
 import { createHeroInput } from "./scenes/maquette/maquette";
 import { BEATS, formatHour, hourAt } from "./scenes/maquette/timeline";
-import { useWebGLSupport } from "./use-webgl-support";
+import { useWebGLSupport } from "@/components/three/use-webgl-support";
+
+/* Captions fade over this much progress. The gaps between beats are at least
+   twice it, so one caption has gone before the next arrives. */
+const CAPTION_FADE = 0.04;
 
 /* three.js lands in its own chunk, fetched only once the poster is on screen
    and the device has been cleared as capable. */
@@ -37,7 +41,7 @@ export type HeroBeat = {
 };
 
 type HeroProps = {
-  beats: readonly [HeroBeat, HeroBeat, HeroBeat];
+  beats: readonly [HeroBeat, HeroBeat, HeroBeat, HeroBeat];
   /** Rendered as the first beat's heading, so the h1 is in the server HTML. */
   heading: React.ReactNode;
   /** Where "skip" goes: the first section after the hero. */
@@ -48,12 +52,13 @@ type HeroProps = {
 /**
  * The hero is a model on a table.
  *
- * A study villa stands on its plinth in a dark studio. Scrolling turns it,
- * runs a dawn-to-dusk sun study across it, lifts its storeys apart into an
- * exploded view, and ends inside the upper living room with the lamps on.
+ * A study villa stands on its plinth in a dark studio. Scrolling takes it back
+ * to its bare site and builds it again in site order, runs a dawn-to-dusk sun
+ * study across it, lifts its storeys apart into an exploded view, and ends
+ * inside the upper living room with the lamps on.
  * Dragging turns the turntable, with weight, and it drifts home when let go.
  *
- * The section is three-and-a-bit screens tall; the scene is `fixed` inside it
+ * The section is four-and-a-bit screens tall; the scene is `fixed` inside it
  * and the captions are `sticky`, so both hold still while the scroll drives
  * them. `clip-path: inset(0)` clips the fixed layer to the section, so the
  * page below rises over the scene rather than the scene vanishing.
@@ -152,7 +157,7 @@ export function Hero({ beats, heading, skipTo, poster }: HeroProps) {
   return (
     <section
       ref={sectionRef}
-      className="bg-dark text-light relative h-[320svh] [clip-path:inset(0)]"
+      className="bg-dark text-light relative h-[420svh] [clip-path:inset(0)]"
       data-header-theme="dark"
     >
       {/* The stage. Fixed, clipped to the section by its clip-path. */}
@@ -201,7 +206,12 @@ export function Hero({ beats, heading, skipTo, poster }: HeroProps) {
 
         <Container className="relative grid h-full items-end pb-16 md:pb-20">
           <div className="grid [grid-template-areas:'stack'] *:self-end *:[grid-area:stack]">
-            <ScrollWindow progress={scrollYProgress} from={BEATS[0].from} to={BEATS[0].to}>
+            <ScrollWindow
+              progress={scrollYProgress}
+              from={BEATS[0].from}
+              to={BEATS[0].to}
+              fade={CAPTION_FADE}
+            >
               {heading}
             </ScrollWindow>
 
@@ -211,6 +221,7 @@ export function Hero({ beats, heading, skipTo, poster }: HeroProps) {
                 progress={scrollYProgress}
                 from={BEATS[i + 1].from}
                 to={BEATS[i + 1].to}
+                fade={CAPTION_FADE}
                 className="max-w-3xl"
               >
                 <p className="font-display text-[clamp(2.25rem,5.6vw,5.25rem)] leading-[0.98] tracking-tight">

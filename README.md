@@ -36,7 +36,7 @@ Copy `.env.example` to `.env.local`. Everything runs without any of it set.
 ## How it is built
 
 Next.js 16 (App Router) · React 19 · TypeScript strict · Tailwind v4 ·
-Motion + Lenis · three.js (hero only) · React Hook Form + Zod.
+Motion + Lenis · three.js (hero, service and JV models) · React Hook Form + Zod.
 
 Read **`AGENTS.md`** before changing anything — it carries the rules this repo is
 held to. **`DESIGN.md`** covers the visual and motion system.
@@ -46,7 +46,7 @@ The short version:
 - Never rebuild a primitive that exists in `components/ui/`.
 - All animation goes through `components/motion/`; timings come from `lib/config/motion.ts`.
 - No hardcoded hex or px in a component — tokens live in `globals.css`.
-- Only `lib/data/` may touch `lib/fixtures/`; only `features/hero/` may touch three.js.
+- Only `lib/data/` may touch `lib/fixtures/`; three.js stays in `components/three/`, `features/hero/` and `features/*/scenes/`.
   Both are enforced by ESLint.
 
 ## Content

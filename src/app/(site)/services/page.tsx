@@ -8,6 +8,7 @@ import { Parallax } from "@/components/motion";
 import { JumpList } from "@/components/shared/jump-list";
 import { Plate } from "@/components/shared/plate";
 import { Button } from "@/components/ui/button";
+import { ServiceModel } from "@/features/services/components/service-model";
 import { DEVELOPMENT_MODELS } from "@/lib/config/models";
 import { DEPTH } from "@/lib/config/motion";
 import { SECTORS } from "@/lib/config/sectors";
@@ -52,8 +53,9 @@ export default async function ServicesPage() {
 
       {SERVICES.map((service, i) => {
         const project = bySlug.get(service.project);
-        // Alternate the picture's side so three sections read as a sequence,
-        // not the same section three times.
+        // Each service has a study model of what it does, with one of the
+        // firm's projects under it. Alternate their side so three sections
+        // read as a sequence, not the same section three times.
         const imageFirst = i % 2 === 1;
 
         return (
@@ -82,27 +84,40 @@ export default async function ServicesPage() {
                 </ul>
               </div>
 
-              {project && (
-                <Parallax
-                  depth={DEPTH.near / 2}
-                  className={cn(
-                    "lg:col-span-6",
-                    imageFirst ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-7",
-                    "max-lg:transform-none!",
-                  )}
-                >
-                  <Plate
-                    src={project.cover.src}
-                    alt={project.cover.alt}
-                    title={project.title}
-                    meta={project.models
-                      .map((model) => DEVELOPMENT_MODELS[model].label)
-                      .join(" + ")}
-                    href={ROUTES.project(project.slug)}
-                    aspect="aspect-[5/4]"
-                  />
-                </Parallax>
-              )}
+              <div
+                className={cn(
+                  "lg:col-span-6",
+                  imageFirst ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-7",
+                )}
+              >
+                <figure>
+                  <ServiceModel kind={service.id} className="aspect-[5/4] w-full" />
+                  <figcaption className="text-muted border-border mt-4 border-t pt-3 text-sm">
+                    Study model
+                  </figcaption>
+                </figure>
+                {project && (
+                  <Parallax
+                    depth={DEPTH.near / 2}
+                    className={cn(
+                      "mt-10 sm:w-3/5",
+                      !imageFirst && "sm:ml-auto",
+                      "max-lg:transform-none!",
+                    )}
+                  >
+                    <Plate
+                      src={project.cover.src}
+                      alt={project.cover.alt}
+                      title={project.title}
+                      meta={project.models
+                        .map((model) => DEVELOPMENT_MODELS[model].label)
+                        .join(" + ")}
+                      href={ROUTES.project(project.slug)}
+                      sizes="(max-width: 640px) 100vw, 30vw"
+                    />
+                  </Parallax>
+                )}
+              </div>
             </div>
           </Section>
         );

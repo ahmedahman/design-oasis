@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { Button } from "@/components/ui/button";
-import { hasDarkHero, MAIN_NAV } from "@/lib/config/navigation";
+import { hasDarkHero, isActiveNav, MAIN_NAV } from "@/lib/config/navigation";
 import { SITE } from "@/lib/config/site";
 import { ROUTES } from "@/lib/constants/routes";
 import { cn } from "@/lib/utils/cn";
@@ -77,7 +77,7 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
           {MAIN_NAV.map((item) => {
-            const active = pathname.startsWith(item.href);
+            const active = isActiveNav(item.href, pathname);
             return (
               <Link
                 key={item.href}
@@ -140,7 +140,7 @@ export function SiteHeader() {
             <li key={item.href} className="border-border border-b">
               <Link
                 href={item.href}
-                aria-current={pathname.startsWith(item.href) ? "page" : undefined}
+                aria-current={isActiveNav(item.href, pathname) ? "page" : undefined}
                 className="font-display aria-[current=page]:text-lime-text block py-4 text-4xl tracking-tight"
               >
                 {item.label}

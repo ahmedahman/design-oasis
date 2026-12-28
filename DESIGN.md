@@ -76,8 +76,9 @@ Four patterns carry the site:
 
 The site should feel like objects, not a screen. Depth is the second motion language,
 and its values live in `DEPTH` in `lib/config/motion.ts` — distances, tilt angle,
-perspective. One WebGL scene (the hero); everything else is CSS 3D and scroll-linked
-transforms, which cost nothing on the GPU.
+perspective. WebGL is kept for the places where a model explains something: the hero,
+the three service models and the joint-venture model (§8). Everything else is CSS 3D
+and scroll-linked transforms, which cost nothing on the GPU.
 
 | Primitive       | What it is                                                     | Used on                     |
 | --------------- | -------------------------------------------------------------- | --------------------------- |
@@ -200,13 +201,22 @@ tells (Paralect's 21 patterns, Developers Digest, Sailop, 21st.dev, and Wikipedi
 **A model on a table.** A study villa, built in three.js from boxes at true size, stands
 on a navy plinth with a lime pinstripe in a dark studio. The card it stands on is its
 own site plan — grid axes, a dimension string, north point and scale bar are drawn on
-it. Scrolling through the 320svh section:
+it. Scrolling through the 420svh section:
 
-| Progress    | Beat          | Scene                                                             |
-| ----------- | ------------- | ----------------------------------------------------------------- |
-| 0.00 – 0.30 | The site      | Three-quarter view, morning sun, the model whole                  |
-| 0.30 – 0.62 | The structure | Storeys lift apart into an exploded view; the camera rises        |
-| 0.66 – 1.00 | The interior  | Storeys close, the roof lifts away, dusk falls, the lamps come on |
+| Progress    | Beat          | Scene                                                                   |
+| ----------- | ------------- | ----------------------------------------------------------------------- |
+| 0.00 – 0.19 | The site      | Three-quarter view, morning sun, the model whole                        |
+| 0.20 – 0.27 | (between)     | The model is taken back to its bare site, top down                      |
+| 0.27 – 0.50 | The build     | It goes up again in site order; the camera drops to see under each slab |
+| 0.58 – 0.74 | The structure | Storeys lift apart into an exploded view; the camera rises              |
+| 0.82 – 1.00 | The interior  | Storeys close, the roof lifts away, dusk falls, the lamps come on       |
+
+**The build order** is `BUILD` in `scenes/maquette/live.tsx`: podium, ground-floor
+columns and the spine wall, first-floor slab, first-floor columns, roof slab, walls,
+glass, roof finish, then furniture. Each piece of the model is wrapped in a `<Step>`
+naming its trade. Walls, columns and furniture rise out of their own floor; slabs are
+lowered into place, the way a crane sets them. The windows overlap on purpose, so one
+trade starts before the last has finished, as on a site.
 
 Throughout, the sun runs a real dawn-to-dusk study (the title block's clock is live),
 the pointer leans the camera a few degrees, and dragging turns the turntable with
@@ -216,10 +226,12 @@ inertia; it drifts home a few seconds after release.
   progress: camera shots, explode, roof-off, dusk, sun. `BEATS` is shared with the DOM
   captions so copy and camera cannot drift.
 - `scenes/maquette/maquette.tsx` — the `Director`, the one component that owns time.
+- `scenes/maquette/live.tsx` — the live values the director writes (build, explode,
+  dusk, roof-off), `Level` and the build `Step`s.
 - `scenes/maquette/building.tsx`, `furniture.tsx`, `site.tsx` — the model, in metres.
-- `scenes/maquette/palette.ts` — reads `--color-material-*` and brand tokens at runtime.
-  The model carries no hex of its own; the materials board on the home page paints
-  from the same tokens.
+- `components/three/palette.ts` — reads `--color-material-*` and brand tokens at
+  runtime. No model carries a hex of its own; the materials board on the home page
+  paints from the same tokens.
 
 **Quality.** High tier adds N8AO ambient occlusion (what makes a white model read as
 physical) and bloom thresholded so only lamp shades glow. Coarse pointers start on
@@ -243,7 +255,40 @@ has scrolled.
 is. `bg-cover-scrim` is a separate, bottom-weighted utility for the project cover. They
 are kept apart on purpose: a left-lit hero and a bottom-lit cover want opposite things.
 
-## 8. Placeholders to replace
+## 8. The other models
+
+Three small models on the services page and one on the partner page. They are built
+from the same kit as the hero (`components/three/`: `Stage`, `Block`, `Slab`, `Phase`,
+`Plinth`, `Envelope`, `InkLine`), so every model on the site is made of the same card,
+timber and stone and stands on the same navy plinth with a lime pinstripe.
+
+They are drawn in **axonometric** (an orthographic camera), the way an architect draws
+a model to be read, where the hero is photographed in perspective. The ground is
+transparent, so the page's own paper shows through and the shadow falls on it.
+
+| Model         | Where       | What it does as the frame scrolls in                                      |
+| ------------- | ----------- | ------------------------------------------------------------------------- |
+| Development   | `/services` | A plot is drawn between neighbours, pegged, and a scheme's envelope rises |
+| Design-build  | `/services` | A frame goes up floor by floor, scaffold alongside, crane slewing over it |
+| Architecture  | `/services` | A plan inks onto the base, the walls rise out of it, the roof is set on   |
+| Joint venture | `/partner`  | Land and work meet on the project company; four returns come out of it    |
+
+Each is finished when its frame is centred. **The JV model's labels** are the same
+words as the diagram under it, from `lib/config/partner.ts`, and are hidden from
+assistive technology: the diagram is the readable version.
+
+**`ModelFrame`** (`components/three/model-frame.tsx`) does the loading for all four:
+the poster paints first; the scene mounts only once the frame is near the viewport, on
+a device cleared for WebGL, and never under reduced motion, where the poster _is_ the
+model. The loop stops whenever the frame is off screen.
+
+**Posters** are `public/models/*.png`: transparent renders of each model's finished
+state. Re-render them whenever a model changes: load the page, scroll the frame to its
+finished position, wait for `data-model-ready`, hide everything but the frame, and
+capture it with a transparent background (services 1280×1024; JV 2400×1200 wide and
+1040×780 narrow, at a 390px viewport).
+
+## 9. Placeholders to replace
 
 | What                | Where                                                                                        |
 | ------------------- | -------------------------------------------------------------------------------------------- |

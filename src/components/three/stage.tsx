@@ -1,27 +1,17 @@
 "use client";
 
-import { useFrame } from "@react-three/fiber";
-import { createContext, use, useEffect, useMemo, useRef } from "react";
+import { createContext, use, useEffect, useMemo } from "react";
 import * as THREE from "three";
 
 import type { Palette } from "./palette";
 
 /**
- * Shared state for the model: its materials and one unit box every block
- * scales; and, separately, the live values the director writes each frame.
- *
- * The live values are a plain mutable object, not React state — they change
- * every frame, and a re-render per frame is exactly what R3F exists to avoid.
+ * The model kit every scene on the site is built from: materials painted from
+ * the design tokens, one unit box every block scales, and the two ways a
+ * block is set out. A scene wraps itself in <Stage> and builds from <Block>
+ * and <Slab>, so every model on the site is made of the same card, timber
+ * and stone.
  */
-export type Live = {
-  /** 0 whole → 1 exploded, already damped. */
-  explode: number;
-  /** 0 day → 1 dusk, already damped. */
-  dusk: number;
-  /** 0 → 1 through the final beat: storeys close, roof lifts away. */
-  roofOff: number;
-};
-
 export type Materials = ReturnType<typeof createMaterials>;
 
 type StageValue = {
@@ -31,18 +21,6 @@ type StageValue = {
 };
 
 const StageContext = createContext<StageValue | null>(null);
-
-/**
- * The live values have their own context, provided by the director that
- * writes them — the component that mutates a ref must be the one that owns it.
- */
-export const LiveContext = createContext<React.RefObject<Live> | null>(null);
-
-export function useLive(): React.RefObject<Live> {
-  const value = use(LiveContext);
-  if (!value) throw new Error("useLive must be used inside the director");
-  return value;
-}
 
 export function useStage(): StageValue {
   const value = use(StageContext);
@@ -113,7 +91,7 @@ export function Stage({ palette, children }: { palette: Palette; children: React
   return <StageContext value={value}>{children}</StageContext>;
 }
 
-type MaterialName = keyof Materials;
+export type MaterialName = keyof Materials;
 
 /**
  * A box set out by its base: `at` is the centre of its footprint at floor
@@ -172,26 +150,4 @@ export function Slab({
       shadow={shadow}
     />
   );
-}
-
-/**
- * A storey that rises by `lift` metres as the model explodes, and moves to
- * `settle` metres for the final roof-off view.
- */
-export function Level({
-  lift,
-  settle = 0,
-  children,
-}: {
-  lift: number;
-  settle?: number;
-  children: React.ReactNode;
-}) {
-  const live = useLive();
-  const ref = useRef<THREE.Group>(null);
-  useFrame(() => {
-    const { explode, roofOff } = live.current;
-    if (ref.current) ref.current.position.y = lift * explode * (1 - roofOff) + settle * roofOff;
-  });
-  return <group ref={ref}>{children}</group>;
 }
